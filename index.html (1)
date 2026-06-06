@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+<!-- ===== PWA 配置 ===== -->
+<meta name="theme-color" content="#ffd6e0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="小桃冰茶">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" id="manifestLink">
+<link rel="apple-touch-icon" id="appleIcon">
+<link rel="icon" type="image/png" sizes="192x192" id="favIcon">
+
+<title>小桃冰茶的花园 🍑🧋</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@500;700&family=Ma+Shan+Zheng&family=ZCOOL+KuaiLe&display=swap');
+
+:root{
+  --sky-1:#bfe9ff; --sky-2:#d8f3ff; --sky-3:#a3dbf7; --sky-4:#8fcdee;
+  --peach-1:#ffd6e0; --peach-2:#ffb8c9; --peach-3:#ff9eb5; --peach-4:#ff8aa6;
+  --mint-1:#bdeede; --mint-2:#8fe0c4; --mint-3:#5fcfa6;
+  --tea-1:#f8d6a4; --tea-2:#eeb077;
+  --taro:#cdbcf2; --lemon:#ffe599; --coral:#ff9a8b;
+  --cream:#fffdf9; --card:#fffaf4; --card-2:#fff4f7; --paper:#fffdf7;
+  --ink:#5d5666; --ink-2:#8b8392; --ink-3:#b6afbd; --ink-line:#efe7ee;
+  --white:#ffffff;
+  --shadow-s:0 4px 14px rgba(126,107,143,.10);
+  --shadow-m:0 10px 30px rgba(126,107,143,.14);
+  --shadow-l:0 18px 48px rgba(126,107,143,.20);
+  --r-xl:30px; --r-lg:24px; --r-md:18px; --r-sm:12px; --r-pill:999px;
+  --accent:#ff8aa6; --accent-2:#ff9eb5; --accent-soft:#ffe2ea; --accent-ink:#b8506a;
+  --grad-sky: radial-gradient(120% 90% at 12% 8%, #d9f4ff 0%, transparent 55%),
+              radial-gradient(120% 100% at 92% 0%, #ffe4ec 0%, transparent 50%),
+              linear-gradient(160deg,#cdeeff 0%, #e9f7ff 45%, #fdeef4 100%);
+}
+:root[data-accent="sky"]{ --accent:#5fb6ea; --accent-2:#7cc6ec; --accent-soft:#dcf0fc; --accent-ink:#2f6f96; }
+:root[data-accent="mint"]{ --accent:#54c8a0; --accent-2:#7cd8ba; --accent-soft:#d8f6ec; --accent-ink:#2f7d63; }
+:root[data-accent="taro"]{ --accent:#a385e6; --accent-2:#bba3ee; --accent-soft:#ece3ff; --accent-ink:#6a52a8; }
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body{ height:100%; margin:0; }
+body{
+  font-family:"Baloo 2","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans SC",sans-serif;
+  color:var(--ink);
+  background:var(--grad-sky);
+  background-attachment:fixed;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+.font-display{ font-family:"ZCOOL KuaiLe","Baloo 2",sans-serif; letter-spacing:.5px; }
+.font-hand{ font-family:"Ma Shan Zheng","Caveat",cursive; }
+.num{ font-family:"Baloo 2",sans-serif; font-variant-numeric:tabular-nums; }
+button{ font-family:inherit; cursor:pointer; border:none; background:none; color:inherit; }
+input,textarea,select{ font-family:inherit; }
+::selection{ background:var(--accent-soft); color:var(--accent-ink); }
+
+*::-webkit-scrollbar{ width:10px; height:10px; }
+*::-webkit-scrollbar-thumb{ background:var(--peach-2); border-radius:999px; border:2px solid transparent; background-clip:padding-box; }
+*::-webkit-scrollbar-track{ background:transparent; }
+
+.bg-decor{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+.blob{ position:absolute; border-radius:50%; filter:blur(40px); opacity:.55; animation:drift 22s ease-in-out infinite; }
+.blob.b1{ width:340px;height:340px; background:#ffd1dd; top:-80px; left:-60px; }
+.blob.b2{ width:300px;height:300px; background:#c5ebff; bottom:-90px; right:-50px; animation-delay:-6s; }
+.blob.b3{ width:240px;height:240px; background:#d7f6e9; top:40%; right:12%; animation-delay:-12s; }
+.blob.b4{ width:200px;height:200px; background:#fff0c2; bottom:18%; left:8%; animation-delay:-3s; }
+@keyframes drift{ 0%,100%{ transform:translate(0,0) scale(1);} 33%{ transform:translate(28px,-22px) scale(1.08);} 66%{ transform:translate(-20px,18px) scale(.96);} }
+.petal{ position:absolute; top:-30px; font-size:18px; opacity:.7; animation:fall linear infinite; }
+@keyframes fall{ 0%{ transform:translateY(-10vh) rotate(0); opacity:0;} 10%{opacity:.8;} 100%{ transform:translateY(110vh) rotate(360deg); opacity:.2;} }
+
+#splash{ position:fixed; inset:0; z-index:60; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:
+   radial-gradient(120% 90% at 20% 10%, #e7f8ff 0%, transparent 55%),
+   radial-gradient(120% 100% at 85% 12%, #ffe0ea 0%, transparent 52%),
+   linear-gradient(165deg,#bfe9ff 0%, #e6f6ff 40%, #ffe6ef 100%);
+  text-align:center; transition:opacity .7s ease, visibility .7s; padding:24px; }
+#splash.hide{ opacity:0; visibility:hidden; }
+.splash-mascot{ animation:rise .9s cubic-bezier(.2,.8,.2,1) both, floaty 4s ease-in-out 1s infinite; }
+.splash-kicker{ font-size:15px; color:var(--accent-ink); letter-spacing:4px; opacity:0; animation:rise .8s .25s both; margin-bottom:6px; }
+.splash-title{ font-size:clamp(40px,9vw,76px); line-height:1.1; margin:6px 0 4px;
+  background:linear-gradient(100deg,#ff8fb0,#ffb37a 35%,#7cc6ec 80%); -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 6px 12px rgba(255,150,170,.35)); opacity:0; animation:rise 1s .45s both; }
+.splash-sub{ font-size:clamp(18px,4.6vw,26px); color:#7a6b86; opacity:0; animation:rise 1s .7s both; margin:2px 0 30px; }
+.splash-sub .em{ color:var(--accent); }
+.enter-btn{ font-size:18px; font-weight:700; color:#fff; padding:15px 42px; border-radius:var(--r-pill);
+  background:linear-gradient(120deg,var(--peach-3),var(--peach-4)); box-shadow:0 12px 30px rgba(255,138,166,.5);
+  opacity:0; animation:rise 1s .95s both, pulse 2.4s 2s ease-in-out infinite; transition:transform .2s; }
+.enter-btn:hover{ transform:translateY(-3px) scale(1.04); }
+.enter-btn:active{ transform:scale(.97); }
+.splash-tip{ margin-top:18px; font-size:13px; color:#9b8ca6; opacity:0; animation:rise 1s 1.2s both; }
+@keyframes rise{ from{ opacity:0; transform:translateY(26px);} to{ opacity:1; transform:translateY(0);} }
+@keyframes floaty{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-12px);} }
+@keyframes pulse{ 0%,100%{ box-shadow:0 12px 30px rgba(255,138,166,.5);} 50%{ box-shadow:0 16px 42px rgba(255,138,166,.75);} }
+.cloud{ position:absolute; background:#fff; border-radius:999px; opacity:.85; filter:blur(.3px); animation:cloudmove linear infinite; }
+.cloud::before,.cloud::after{ content:""; position:absolute; background:#fff; border-radius:50%; }
+@keyframes cloudmove{ from{ transform:translateX(-30vw);} to{ transform:translateX(130vw);} }
+
+#app{ position:relative; z-index:1; min-height:100vh; display:grid; grid-template-columns:238px 1fr; opacity:0; transition:opacity .6s ease .15s; }
+#app.show{ opacity:1; }
+
+.sidebar{ position:sticky; top:0; height:100vh; padding:22px 16px; display:flex; flex-direction:column; gap:6px;
+  background:linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,.45));
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-right:1px solid rgba(255,255,255,.6); }
+.brand{ display:flex; align-items:center; gap:10px; padding:6px 8px 14px; }
+.brand .logo{ width:46px;height:46px; flex:none; }
+.brand h1{ font-size:19px; margin:0; line-height:1.15; color:#6a5a78; }
+.brand small{ display:block; font-size:11px; color:var(--ink-3); letter-spacing:2px; font-family:"Baloo 2"; }
+.nav{ display:flex; flex-direction:column; gap:4px; overflow-y:auto; flex:1; padding-right:4px; }
+.nav-item{ display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:var(--r-md); color:#7c7187; font-weight:600; font-size:15px; transition:.18s; position:relative; }
+.nav-item .ic{ font-size:19px; width:24px; text-align:center; }
+.nav-item:hover{ background:rgba(255,255,255,.7); transform:translateX(3px); }
+.nav-item.active{ background:linear-gradient(120deg,var(--accent),var(--accent-2)); color:#fff; box-shadow:0 8px 20px rgba(255,138,166,.35); }
+:root[data-accent="sky"] .nav-item.active{ box-shadow:0 8px 20px rgba(95,182,234,.35);} 
+:root[data-accent="mint"] .nav-item.active{ box-shadow:0 8px 20px rgba(84,200,160,.35);} 
+:root[data-accent="taro"] .nav-item.active{ box-shadow:0 8px 20px rgba(163,133,230,.35);} 
+.side-foot{ margin-top:6px; padding:12px; border-radius:var(--r-md); background:rgba(255,255,255,.55); text-align:center; }
+.side-foot .mini-mascot{ width:60px;height:60px; margin:0 auto; }
+.side-foot p{ margin:6px 0 0; font-size:12px; color:var(--ink-2); }
+
+.main{ min-width:0; padding:26px clamp(16px,3vw,40px) 60px; }
+.topbar{ display:none; }
+
+.view-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin:4px 0 22px; flex-wrap:wrap; }
+.view-head h2{ font-size:30px; margin:0; color:#5f5470; display:flex; align-items:center; gap:10px; }
+.view-head h2 .he{ font-size:30px; }
+.view-sub{ margin:6px 0 0; color:var(--ink-2); font-size:14px; }
+.view-actions{ display:flex; gap:10px; flex-wrap:wrap; }
+
+.card{ background:var(--card); border-radius:var(--r-lg); box-shadow:var(--shadow-s); padding:20px; border:1px solid rgba(255,255,255,.8); position:relative; }
+.panel{ background:rgba(255,255,255,.62); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-radius:var(--r-xl); padding:22px; border:1px solid rgba(255,255,255,.7); box-shadow:var(--shadow-s); }
+.grid{ display:grid; gap:16px; }
+.g2{ grid-template-columns:repeat(2,1fr); } .g3{ grid-template-columns:repeat(3,1fr); } .g4{ grid-template-columns:repeat(4,1fr); }
+.section-title{ font-size:16px; color:#6a5f76; margin:0 0 14px; display:flex; align-items:center; gap:8px; font-weight:700; }
+.section-title .badge{ background:var(--accent-soft); color:var(--accent-ink); font-size:12px; padding:2px 10px; border-radius:999px; }
+
+.btn{ display:inline-flex; align-items:center; gap:7px; padding:11px 18px; border-radius:var(--r-pill); font-weight:700; font-size:14px; transition:.18s; background:#fff; color:#6f6479; box-shadow:var(--shadow-s); }
+.btn:hover{ transform:translateY(-2px); box-shadow:var(--shadow-m); }
+.btn:active{ transform:translateY(0) scale(.98); }
+.btn-accent{ background:linear-gradient(120deg,var(--accent),var(--accent-2)); color:#fff; }
+.btn-ghost{ background:rgba(255,255,255,.6); color:#7c7187; }
+.btn-soft{ background:var(--accent-soft); color:var(--accent-ink); box-shadow:none; }
+.btn-sm{ padding:8px 14px; font-size:13px; }
+.icon-btn{ width:38px;height:38px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:rgba(255,255,255,.7); color:#8b7f96; font-size:16px; transition:.18s; box-shadow:var(--shadow-s); }
+.icon-btn:hover{ background:#fff; transform:scale(1.08); color:var(--accent); }
+.chip{ padding:7px 14px; border-radius:var(--r-pill); background:rgba(255,255,255,.7); color:#857a90; font-size:13px; font-weight:600; transition:.16s; }
+.chip:hover{ background:#fff; }
+.chip.on{ background:linear-gradient(120deg,var(--accent),var(--accent-2)); color:#fff; box-shadow:var(--shadow-s); }
+.tabs{ display:inline-flex; gap:4px; background:rgba(255,255,255,.55); padding:5px; border-radius:var(--r-pill); }
+.tab{ padding:8px 18px; border-radius:var(--r-pill); font-size:14px; font-weight:600; color:#857a90; transition:.16s; }
+.tab.on{ background:#fff; color:var(--accent-ink); box-shadow:var(--shadow-s); }
+
+.field{ width:100%; padding:13px 16px; border-radius:var(--r-md); border:2px solid var(--ink-line); background:#fffdfb; font-size:15px; color:var(--ink); transition:.18s; outline:none; }
+.field:focus{ border-color:var(--accent-2); box-shadow:0 0 0 4px var(--accent-soft); }
+textarea.field{ resize:vertical; min-height:90px; line-height:1.7; }
+select.field{ appearance:none; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' stroke='%23b6afbd' stroke-width='2' fill='none' stroke-linecap='round'/></svg>"); background-repeat:no-repeat; background-position:right 16px center; padding-right:40px; }
+label.lab{ display:block; font-size:13px; font-weight:700; color:#7c7187; margin:0 0 7px; }
+.row{ display:flex; gap:12px; flex-wrap:wrap; }
+.row > *{ flex:1; min-width:140px; }
+
+.stat{ background:var(--card); border-radius:var(--r-lg); padding:18px; box-shadow:var(--shadow-s); display:flex; align-items:center; gap:14px; overflow:hidden; position:relative; }
+.stat .si{ width:50px;height:50px; flex:none; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:24px; }
+.stat .sv{ font-size:26px; font-weight:800; line-height:1; color:#5f5470; }
+.stat .sl{ font-size:12.5px; color:var(--ink-2); margin-top:5px; }
+
+.task{ display:flex; align-items:center; gap:14px; padding:14px 16px; background:var(--card); border-radius:var(--r-md); box-shadow:var(--shadow-s); transition:.18s; margin-bottom:10px; border-left:5px solid var(--accent-2); }
+.task:hover{ transform:translateX(3px); box-shadow:var(--shadow-m); }
+.task.pri-high{ border-left-color:var(--coral); } .task.pri-mid{ border-left-color:var(--tea-2); } .task.pri-low{ border-left-color:var(--mint-3); }
+.task.done{ opacity:.55; }
+.task.done .tk-title{ text-decoration:line-through; color:var(--ink-3); }
+.check{ width:26px;height:26px; flex:none; border-radius:50%; border:2.5px solid var(--ink-line); display:flex; align-items:center; justify-content:center; transition:.2s; color:#fff; font-size:14px; }
+.check:hover{ border-color:var(--accent); }
+.check.on{ background:linear-gradient(120deg,var(--mint-2),var(--mint-3)); border-color:transparent; animation:pop .35s; }
+@keyframes pop{ 0%{ transform:scale(.6);} 55%{ transform:scale(1.25);} 100%{ transform:scale(1);} }
+.tk-body{ flex:1; min-width:0; }
+.tk-title{ font-weight:600; font-size:15.5px; color:#5f5470; }
+.tk-meta{ display:flex; gap:8px; align-items:center; margin-top:5px; flex-wrap:wrap; font-size:12.5px; color:var(--ink-2); }
+.tag{ background:var(--accent-soft); color:var(--accent-ink); padding:2px 9px; border-radius:999px; font-size:11.5px; font-weight:600; }
+.tk-cd{ font-weight:700; }
+.tk-cd.over{ color:var(--coral); } .tk-cd.soon{ color:var(--tea-2); } .tk-cd.ok{ color:var(--mint-3); }
+
+.habit{ background:var(--card); border-radius:var(--r-lg); padding:18px; box-shadow:var(--shadow-s); transition:.18s; }
+.habit:hover{ box-shadow:var(--shadow-m); transform:translateY(-2px); }
+.habit-top{ display:flex; align-items:center; gap:12px; }
+.habit-ic{ width:48px;height:48px; flex:none; border-radius:15px; display:flex; align-items:center; justify-content:center; font-size:24px; }
+.habit h4{ margin:0; font-size:16px; color:#5f5470; }
+.habit .streak{ font-size:12.5px; color:var(--ink-2); margin-top:3px; }
+.week{ display:flex; gap:6px; justify-content:space-between; margin:14px 0; }
+.day{ flex:1; text-align:center; }
+.day .dot{ width:30px;height:30px; margin:0 auto 4px; border-radius:50%; background:#f3edf2; display:flex; align-items:center; justify-content:center; font-size:13px; color:#cbbfce; transition:.2s; }
+.day.done .dot{ background:linear-gradient(120deg,var(--accent),var(--accent-2)); color:#fff; }
+.day.today .dot{ box-shadow:0 0 0 3px var(--accent-soft); }
+.day small{ font-size:10px; color:var(--ink-3); }
+.checkbtn{ width:100%; padding:11px; border-radius:var(--r-pill); font-weight:700; font-size:14px; background:var(--accent-soft); color:var(--accent-ink); transition:.18s; }
+.checkbtn.done{ background:linear-gradient(120deg,var(--mint-2),var(--mint-3)); color:#fff; }
+.checkbtn:hover{ transform:translateY(-1px); }
+
+.bar{ height:12px; border-radius:999px; background:#f1eaf0; overflow:hidden; }
+.bar > i{ display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--accent),var(--accent-2)); transition:width .6s cubic-bezier(.2,.8,.2,1); }
+.cd-card{ border-radius:var(--r-lg); padding:22px; color:#5a5066; box-shadow:var(--shadow-s); position:relative; overflow:hidden; transition:.18s; }
+.cd-card:hover{ transform:translateY(-3px); box-shadow:var(--shadow-m); }
+.cd-big{ font-size:46px; font-weight:800; line-height:1; }
+.cd-unit{ font-size:14px; font-weight:600; opacity:.7; }
+
+.diary-entry{ background:
+   linear-gradient(var(--paper),var(--paper));
+   background-size:100% 32px; border-radius:var(--r-lg); padding:20px 22px; box-shadow:var(--shadow-s); margin-bottom:14px; position:relative; border-left:4px solid var(--accent-soft); }
+.diary-entry .de-head{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.de-mood{ font-size:24px; }
+.de-date{ font-weight:700; color:#6a5f76; font-size:15px; }
+.de-text{ font-family:"Ma Shan Zheng",cursive; font-size:18px; line-height:2; color:#6b6175; white-space:pre-wrap; word-break:break-word; }
+.mood-pick{ display:flex; gap:8px; flex-wrap:wrap; }
+.mood-opt{ display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 6px; border-radius:var(--r-md); background:rgba(255,255,255,.6); min-width:58px; transition:.16s; }
+.mood-opt .e{ font-size:26px; } .mood-opt small{ font-size:11px; color:var(--ink-2); }
+.mood-opt.on{ background:#fff; box-shadow:0 0 0 2.5px var(--accent-2); transform:translateY(-2px); }
+
+.cal{ display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
+.cal .wd{ text-align:center; font-size:11px; color:var(--ink-3); padding-bottom:4px; font-weight:700; }
+.cal .cell{ aspect-ratio:1; border-radius:12px; background:rgba(255,255,255,.5); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:11px; color:var(--ink-3); position:relative; }
+.cal .cell .e{ font-size:18px; line-height:1; }
+.cal .cell.today{ box-shadow:0 0 0 2px var(--accent-2) inset; }
+.cal .cell.empty{ background:transparent; }
+
+.wish{ display:flex; align-items:center; gap:14px; padding:15px 18px; border-radius:var(--r-lg); background:var(--card); box-shadow:var(--shadow-s); margin-bottom:11px; transition:.18s; }
+.wish:hover{ transform:translateX(3px); }
+.wish .star{ font-size:26px; filter:grayscale(.7); opacity:.6; transition:.25s; }
+.wish.done .star{ filter:none; opacity:1; animation:pop .4s; }
+.wish-txt{ flex:1; font-size:15.5px; color:#5f5470; }
+.wish.done .wish-txt{ color:var(--ink-2); }
+.jar-wrap{ text-align:center; }
+.jar{ position:relative; width:160px; height:190px; margin:0 auto; }
+
+.scard{ border-radius:var(--r-lg); padding:18px; box-shadow:var(--shadow-m); position:relative; overflow:hidden; min-height:150px; transition:.18s; cursor:pointer; }
+.scard:hover{ transform:translateY(-3px) rotate(-.5deg); box-shadow:var(--shadow-l); }
+.scard .sc-date{ font-family:"Baloo 2"; font-weight:700; font-size:13px; opacity:.8; }
+.scard .sc-stickers{ font-size:30px; line-height:1.5; margin:8px 0; letter-spacing:4px; }
+.scard .sc-cap{ font-family:"Ma Shan Zheng",cursive; font-size:18px; line-height:1.7; }
+.scard .tape{ position:absolute; top:-8px; left:50%; transform:translateX(-50%) rotate(-3deg); width:90px; height:24px; background:rgba(255,255,255,.55); }
+.sticker-grid{ display:flex; flex-wrap:wrap; gap:6px; }
+.sticker{ width:44px;height:44px; border-radius:12px; background:rgba(255,255,255,.6); display:flex; align-items:center; justify-content:center; font-size:24px; transition:.15s; }
+.sticker:hover{ transform:scale(1.12); background:#fff; }
+.sticker.on{ box-shadow:0 0 0 2.5px var(--accent-2); background:#fff; }
+.tray{ min-height:54px; border:2px dashed var(--ink-line); border-radius:var(--r-md); padding:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.tray .t-st{ font-size:26px; cursor:pointer; transition:.15s; }
+.tray .t-st:hover{ transform:scale(.85); opacity:.6; }
+.tray .ph{ color:var(--ink-3); font-size:13px; padding:6px; }
+
+#modal-root{ position:fixed; inset:0; z-index:80; display:none; align-items:center; justify-content:center; padding:18px; }
+#modal-root.open{ display:flex; }
+.modal-mask{ position:absolute; inset:0; background:rgba(108,90,120,.34); backdrop-filter:blur(3px); animation:fade .25s; }
+@keyframes fade{ from{ opacity:0;} to{ opacity:1;} }
+.modal{ position:relative; width:min(560px,96vw); max-height:90vh; overflow:auto; background:var(--cream); border-radius:var(--r-xl); padding:26px; box-shadow:var(--shadow-l); animation:modalin .32s cubic-bezier(.2,.9,.2,1); }
+@keyframes modalin{ from{ opacity:0; transform:translateY(24px) scale(.96);} to{ opacity:1; transform:translateY(0) scale(1);} }
+.modal h3{ margin:0 0 4px; font-size:21px; color:#5f5470; display:flex; align-items:center; gap:8px; }
+.modal .m-sub{ color:var(--ink-2); font-size:13px; margin:0 0 18px; }
+.modal-x{ position:absolute; top:16px; right:16px; }
+.m-actions{ display:flex; gap:10px; justify-content:flex-end; margin-top:20px; }
+.field-group{ margin-bottom:15px; }
+
+#toast-root{ position:fixed; top:18px; left:50%; transform:translateX(-50%); z-index:100; display:flex; flex-direction:column; gap:10px; align-items:center; pointer-events:none; }
+.toast{ background:#fff; padding:13px 22px; border-radius:var(--r-pill); box-shadow:var(--shadow-l); font-weight:700; font-size:14px; color:#6a5f76; display:flex; align-items:center; gap:9px; animation:toastin .4s cubic-bezier(.2,.9,.2,1); border:1px solid rgba(255,255,255,.8); }
+@keyframes toastin{ from{ opacity:0; transform:translateY(-18px) scale(.9);} to{ opacity:1; transform:translateY(0) scale(1);} }
+.toast.out{ animation:toastout .35s forwards; }
+@keyframes toastout{ to{ opacity:0; transform:translateY(-14px) scale(.92);} }
+
+#fx{ position:fixed; inset:0; z-index:90; pointer-events:none; }
+
+.empty{ text-align:center; padding:46px 20px; color:var(--ink-2); }
+.empty .em-mascot{ width:120px; height:120px; margin:0 auto 14px; opacity:.95; }
+.empty h4{ margin:0 0 6px; color:#6a5f76; font-size:18px; }
+.empty p{ margin:0; font-size:14px; }
+
+.fade-up{ animation:rise .5s cubic-bezier(.2,.8,.2,1) both; }
+.stagger > *{ animation:rise .5s cubic-bezier(.2,.8,.2,1) both; }
+.stagger > *:nth-child(1){animation-delay:.03s} .stagger > *:nth-child(2){animation-delay:.08s}
+.stagger > *:nth-child(3){animation-delay:.13s} .stagger > *:nth-child(4){animation-delay:.18s}
+.stagger > *:nth-child(5){animation-delay:.23s} .stagger > *:nth-child(6){animation-delay:.28s}
+.stagger > *:nth-child(7){animation-delay:.33s} .stagger > *:nth-child(8){animation-delay:.38s}
+
+.muted{ color:var(--ink-2); } .center{ text-align:center; } .mt{ margin-top:14px; } .mb{ margin-bottom:14px; }
+.flex{ display:flex; } .between{ justify-content:space-between; } .aic{ align-items:center; } .gap{ gap:10px; } .wrap{ flex-wrap:wrap; }
+.pill-num{ font-family:"Baloo 2"; font-weight:800; }
+.hr{ height:1px; background:var(--ink-line); border:none; margin:16px 0; }
+
+@media(max-width:920px){
+  #app{ grid-template-columns:1fr; }
+  .sidebar{ display:none; }
+  .topbar{ display:flex; align-items:center; justify-content:space-between; padding:14px 18px; position:sticky; top:0; z-index:30;
+    background:rgba(255,255,255,.72); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid rgba(255,255,255,.6); }
+  .topbar .tb-brand{ display:flex; align-items:center; gap:9px; }
+  .topbar .tb-brand .logo{ width:36px;height:36px; }
+  .topbar .tb-brand b{ font-size:17px; color:#6a5a78; }
+  .main{ padding:18px 16px 96px; }
+  .view-head h2{ font-size:24px; }
+  .bottomnav{ position:fixed; bottom:0; left:0; right:0; z-index:40; display:flex; gap:2px; padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.85); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border-top:1px solid rgba(255,255,255,.7);
+    overflow-x:auto; scrollbar-width:none; }
+  .bottomnav::-webkit-scrollbar{ display:none; }
+  .bn-item{ flex:none; min-width:60px; display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 8px; border-radius:14px; color:#9a8fa6; font-size:10.5px; font-weight:600; transition:.15s; }
+  .bn-item .ic{ font-size:20px; }
+  .bn-item.active{ color:var(--accent-ink); background:var(--accent-soft); }
+  .g3,.g4{ grid-template-columns:repeat(2,1fr); }
+  .g2{ grid-template-columns:1fr; }
+}
+@media(min-width:921px){ .bottomnav{ display:none; } }
+@media(max-width:560px){
+  .g3,.g4{ grid-template-columns:repeat(2,1fr); }
+  .view-head{ align-items:flex-start; }
+  .cd-big{ font-size:38px; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-decor" id="bgDecor"></div>
+
+<div id="splash">
+  <div class="splash-mascot" id="splashMascot"></div>
+  <div class="splash-kicker font-display">WELCOME TO</div>
+  <h1 class="splash-title font-display">小桃冰茶的花园</h1>
+  <p class="splash-sub font-hand">慢慢地，<span class="em">品尝</span>自己的生活轨迹 🍑🧋</p>
+  <button class="enter-btn" id="enterBtn">进入花园 ✿</button>
+  <p class="splash-tip">在这里安放你的待办、心情、目标与每一个小小的心愿</p>
+</div>
+
+<div id="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo" id="brandLogo"></div>
+      <div><h1 class="font-display">小桃冰茶</h1><small>THE GARDEN</small></div>
+    </div>
+    <nav class="nav" id="navDesktop"></nav>
+    <div class="side-foot">
+      <div class="mini-mascot" id="sideMascot"></div>
+      <p id="sideTip">今天也要加油鸭~</p>
+    </div>
+  </aside>
+  <header class="topbar">
+    <div class="tb-brand">
+      <div class="logo" id="tbLogo"></div>
+      <b class="font-display" id="tbTitle">花园</b>
+    </div>
+    <button class="icon-btn" id="tbQuote">🍀</button>
+  </header>
+  <main class="main"><div id="content"></div></main>
+  <nav class="bottomnav" id="navMobile"></nav>
+</div>
+
+<div id="modal-root"><div class="modal-mask" data-close-modal></div><div id="modal-box"></div></div>
+<div id="toast-root"></div>
+<canvas id="fx"></canvas>
+<canvas id="exportCanvas" width="1080" height="1350" style="display:none"></canvas>
+<canvas id="wallCanvas" width="1080" height="1920" style="display:none"></canvas>
+
+<script>
+// ===== 自动生成 PWA 清单和图标（懒人不用单独准备文件！）=====
+(function(){
+  // 生成 192x192 的桃子图标
+  function createIcon(size){
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = size;
+    const ctx = cv.getContext('2d');
+    // 粉红背景
+    const bg = ctx.createRadialGradient(size/2, size/3, 0, size/2, size/2, size*0.7);
+    bg.addColorStop(0, '#ffe6cf');
+    bg.addColorStop(0.5, '#ffc2cf');
+    bg.addColorStop(1, '#ff9fb6');
+    ctx.fillStyle = bg;
+    ctx.beginPath(); ctx.arc(size/2, size/2, size*0.48, 0, Math.PI*2); ctx.fill();
+    // 叶子
+    ctx.fillStyle = '#74cf83';
+    ctx.beginPath(); ctx.ellipse(size*0.65, size*0.18, size*0.14, size*0.08, -0.5, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#7a5a3a';
+    ctx.fillRect(size*0.48, size*0.1, size*0.04, size*0.12);
+    // 眼睛
+    ctx.fillStyle = '#5a4a4f';
+    ctx.beginPath(); ctx.arc(size*0.36, size*0.44, size*0.06, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(size*0.64, size*0.44, size*0.06, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(size*0.37, size*0.42, size*0.022, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(size*0.65, size*0.42, size*0.022, 0, 7); ctx.fill();
+    // 腮红
+    ctx.fillStyle = 'rgba(255,140,160,.5)';
+    ctx.beginPath(); ctx.ellipse(size*0.25, size*0.55, size*0.06, size*0.04, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(size*0.75, size*0.55, size*0.06, size*0.04, 0, 0, 7); ctx.fill();
+    // 嘴
+    ctx.strokeStyle = '#5a4a4f';
+    ctx.lineWidth = size*0.03;
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(size/2, size*0.58, size*0.1, 0.15*Math.PI, 0.85*Math.PI); ctx.stroke();
+    return cv.toDataURL('image/png');
+  }
+
+  const icon192 = createIcon(192);
+  const icon512 = createIcon(512);
+
+  // 注入图标到页面
+  document.getElementById('appleIcon').href = icon192;
+  document.getElementById('favIcon').href = icon192;
+
+  // 生成 manifest 并注入
+  const manifest = {
+    name: "小桃冰茶的花园",
+    short_name: "小桃冰茶",
+    description: "一个治愈系日常记录与计划小工具",
+    start_url: "./index.html",
+    display: "standalone",
+    background_color: "#fff5f5",
+    theme_color: "#ffd6e0",
+    orientation: "portrait-primary",
+    lang: "zh-CN",
+    icons: [
+      { src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+      { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+    ]
+  };
+  const blob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
+  document.getElementById('manifestLink').href = URL.createObjectURL(blob);
+})();
+</script>
+
+<script>
+/* =========================================================
+   小桃冰茶的花园 · Little Peach Iced Tea's Garden
+   ========================================================= */
+(function(){
+'use strict';
+
+const NAV = [
+  {id:'home',label:'花园',icon:'🏡'},{id:'tasks',label:'待办',icon:'📝'},
+  {id:'pomodoro',label:'番茄钟',icon:'🍅'},{id:'habits',label:'打卡',icon:'🌱'},
+  {id:'goals',label:'目标',icon:'🎯'},{id:'countdown',label:'倒计时',icon:'⏳'},
+  {id:'diary',label:'日记',icon:'📖'},{id:'wishes',label:'心愿',icon:'⭐'},
+  {id:'journal',label:'手帐',icon:'🎀'},{id:'settings',label:'设置',icon:'⚙️'},
+];
+
+const QUOTES = [
+  "今天也要像桃子一样，外表柔软，内心有光呀。","慢一点也没关系，花儿自有它开放的时辰。",
+  "把平凡的日子，慢慢酿成甜甜的蜜。","你已经很努力啦，剩下的就交给温柔的时间。",
+  "心事像冰块，泡进茶里就慢慢化开了。","收集今天的小确幸，攒成明天的好心情。",
+  "深呼吸——世界很大，而你的花园刚刚好。","不必着急长大，先把今天过得可爱。",
+  "给自己一点掌声，哪怕只是好好吃了一顿饭。","星星会回答所有问题，在你睡着之后的梦里。",
+  "把烦恼写下来，它就没有那么重了。","今天的云朵，大概是棉花糖味道的吧。",
+  "和昨天比，你又往前走了一小步，真好。","愿你的努力，都开成你想要的模样。",
+  "累了就歇一会儿，花园不会跑掉的。","把心愿种下去，记得每天浇浇水哦。",
+  "温柔地对待自己，像对待一只小猫。","日子要一口一口地尝，才知道它有多甜。",
+  "再小的进步，也值得一颗亮晶晶的星星。","今天的你，也是限量版的可爱呀。",
+];
+
+const MOODS = [
+  {key:'happy',e:'😊',label:'开心',c:'#ffd66b'},{key:'love',e:'🥰',label:'幸福',c:'#ff8aa6'},
+  {key:'calm',e:'😌',label:'平静',c:'#8fe0c4'},{key:'excited',e:'🤩',label:'兴奋',c:'#ff9eb5'},
+  {key:'meh',e:'😐',label:'一般',c:'#cfcad6'},{key:'tired',e:'🥱',label:'疲惫',c:'#bba3ee'},
+  {key:'sad',e:'🥺',label:'难过',c:'#9fc6ee'},{key:'angry',e:'😤',label:'生气',c:'#ff9a8b'},
+];
+const moodOf = k => MOODS.find(m=>m.key===k) || null;
+
+const WEATHERS = ['☀️','⛅','☁️','🌧️','⛈️','🌈','❄️','🌙'];
+const STICKERS = {
+  '吃喝':['🍵','🧋','🍑','🍰','🍜','🍙','🍳','🥗','☕','🍓','🍦','🍩','🥐','🍣','🍲','🍪','🍇','🥗'],
+  '运动':['🏃‍♀️','🧘‍♀️','🚴‍♀️','💪','⚽','🏊‍♀️','🚶‍♀️','🤸‍♀️','🏸','⛹️‍♀️','🏋️‍♀️','🤾‍♀️'],
+  '日常':['☀️','🌙','💤','📚','🎵','🛁','🌸','✨','💌','🎨','🐱','🌿','🕯️','🧸','🪴','🫧','💗','🌷'],
+  '心情':['😊','🥰','😌','🥳','🤍','💛','💙','💚','💜','🌟','🍀','🐣'],
+};
+const CARD_THEMES = [
+  {key:'sky',name:'晴空',from:'#bfe9ff',to:'#eaf8ff',ink:'#3f6f8f'},
+  {key:'peach',name:'桃桃',from:'#ffd2de',to:'#fff0f4',ink:'#b56b80'},
+  {key:'mint',name:'薄荷',from:'#c6f0df',to:'#ecfbf4',ink:'#3f8f72'},
+  {key:'sunset',name:'黄昏',from:'#ffe1c4',to:'#ffd6e6',ink:'#b9744f'},
+  {key:'taro',name:'香芋',from:'#e3d6ff',to:'#f4eeff',ink:'#7a63b0'},
+  {key:'lemon',name:'柠檬',from:'#fff2bf',to:'#fffbe6',ink:'#a98b2f'},
+];
+const themeOf = k => CARD_THEMES.find(t=>t.key===k) || CARD_THEMES[1];
+
+const ICON_PICK = ['🎯','📚','💪','🎨','🎸','✍️','🏃','🌍','💰','🎓','💻','🍳','🌱','🧘','🎹','📷','🚀','🏆','💡','🐱','🌸','⭐','🎁','✈️','🎂','💍','🏖️','🎄','🎆','📝','🧋','🍑'];
+const COLOR_PICK = ['#ffd9e0','#cfeeff','#d6f6e6','#fff0c2','#e8ddff','#ffe0cf','#d9f0ff','#ffe3ef'];
+
+const $  = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+const uid = ()=> Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function pad(n){ return n<10?'0'+n:''+n; }
+function todayStr(d=new Date()){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function esc(s){ return (s==null?'':String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function clamp(n,a,b){ return Math.max(a,Math.min(b,n)); }
+const WD = ['周日','周一','周二','周三','周四','周五','周六'];
+
+function fmtNiceDate(d=new Date()){ return (d.getMonth()+1)+' 月 '+d.getDate()+' 日 · '+WD[d.getDay()]; }
+function fmtDateShort(s){ const d=new Date(s); return (d.getMonth()+1)+'/'+d.getDate(); }
+function fmtDateCN(s){ const d=new Date(s); return (d.getMonth()+1)+'月'+d.getDate()+'日'; }
+
+function relTime(iso){
+  const t=new Date(iso).getTime(), now=Date.now(); let diff=t-now; const over=diff<0; diff=Math.abs(diff);
+  const dd=Math.floor(diff/86400000); diff%=86400000;
+  const hh=Math.floor(diff/3600000); diff%=3600000;
+  const mm=Math.floor(diff/60000); const ss=Math.floor((diff%60000)/1000);
+  let txt;
+  if(dd>0) txt=dd+'天'+(hh>0?hh+'小时':'');
+  else if(hh>0) txt=hh+'小时'+pad(mm)+'分';
+  else if(mm>0) txt=mm+'分'+pad(ss)+'秒';
+  else txt=ss+'秒';
+  return over ? ('已过 '+txt) : ('还有 '+txt);
+}
+function daysBetween(dateStr){
+  const t=new Date(dateStr); const tg=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+  const n=new Date(); const td=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  return Math.round((tg-td)/86400000);
+}
+
+const Store = {
+  ok:false, mem:{},
+  init(){ try{ this.ok = !!(window.storage && typeof window.storage.get==='function'); }catch(e){ this.ok=false; } },
+  async get(key){
+    if(this.ok){ try{ const r=await window.storage.get(key); return r?JSON.parse(r.value):null; }catch(e){ return this.mem[key]??null; } }
+    return this.mem[key]??null;
+  },
+  async set(key,val){
+    this.mem[key]=val;
+    if(this.ok){ try{ await window.storage.set(key,JSON.stringify(val)); }catch(e){} }
+  }
+};
+
+let _mid=0;
+function mascot(mood='wave', size=80){
+  const id='pg'+(_mid++);
+  const eyesMap={
+    wave:`<circle cx="38" cy="56" r="4.4"/><circle cx="62" cy="56" r="4.4"/><circle cx="39.6" cy="54.4" r="1.5" fill="#fff"/><circle cx="63.6" cy="54.4" r="1.5" fill="#fff"/>`,
+    happy:`<path d="M32 58 q6 -7 12 0" fill="none" stroke="#5a4a4f" stroke-width="3.4" stroke-linecap="round"/><path d="M56 58 q6 -7 12 0" fill="none" stroke="#5a4a4f" stroke-width="3.4" stroke-linecap="round"/>`,
+    sleep:`<path d="M32 57 q6 5 12 0" fill="none" stroke="#5a4a4f" stroke-width="3" stroke-linecap="round"/><path d="M56 57 q6 5 12 0" fill="none" stroke="#5a4a4f" stroke-width="3" stroke-linecap="round"/>`,
+    love:`<text x="38" y="60" font-size="13" text-anchor="middle">❤</text><text x="62" y="60" font-size="13" text-anchor="middle">❤</text>`,
+    think:`<circle cx="38" cy="56" r="4"/><circle cx="62" cy="56" r="4"/>`
+  };
+  const mouthMap={
+    wave:`<path d="M44 66 q6 6 12 0" fill="none" stroke="#5a4a4f" stroke-width="2.8" stroke-linecap="round"/>`,
+    happy:`<path d="M42 65 q8 9 16 0" fill="#ff7d97" stroke="#d9657c" stroke-width="1"/>`,
+    sleep:`<ellipse cx="50" cy="68" rx="4" ry="5" fill="#ffadc0"/>`,
+    love:`<path d="M43 66 q7 7 14 0" fill="none" stroke="#5a4a4f" stroke-width="2.8" stroke-linecap="round"/>`,
+    think:`<circle cx="56" cy="67" r="3" fill="none" stroke="#5a4a4f" stroke-width="2.6"/>`
+  };
+  const arm = (mood==='wave'||mood==='happy')
+    ? `<g style="transform-origin:84px 70px;animation:wavearm 1.6s ease-in-out infinite"><ellipse cx="88" cy="64" rx="7" ry="10" fill="url(#b${id})" transform="rotate(28 88 64)"/></g>`
+    : `<ellipse cx="86" cy="74" rx="7" ry="9" fill="url(#b${id})"/>`;
+  const zzz = mood==='sleep' ? `<text x="78" y="34" font-family="Baloo 2" font-size="14" fill="#9fb9d6" opacity=".8">z</text><text x="84" y="24" font-family="Baloo 2" font-size="10" fill="#9fb9d6" opacity=".6">z</text>` : '';
+  return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">
+   <defs>
+     <radialGradient id="b${id}" cx="40%" cy="32%" r="75%">
+       <stop offset="0%" stop-color="#ffe6cf"/><stop offset="48%" stop-color="#ffc2cf"/><stop offset="100%" stop-color="#ff9fb6"/>
+     </radialGradient>
+     <linearGradient id="l${id}" x1="0" y1="0" x2="1" y2="1">
+       <stop offset="0%" stop-color="#a7e88f"/><stop offset="100%" stop-color="#62c779"/>
+     </linearGradient>
+   </defs>
+   <ellipse cx="50" cy="90" rx="26" ry="5" fill="#7a6b86" opacity=".12"/>
+   ${arm}
+   <ellipse cx="16" cy="74" rx="7" ry="9" fill="url(#b${id})"/>
+   <path d="M30 22 C 52 6, 74 12, 76 24 C 64 30, 46 30, 32 24 Z" fill="url(#l${id})"/>
+   <rect x="48" y="16" width="4" height="12" rx="2" fill="#7a5a3a"/>
+   <path d="M50 24 C 26 24, 16 46, 16 62 C 16 84, 33 94, 50 94 C 67 94, 84 84, 84 62 C 84 46, 74 24, 50 24 Z" fill="url(#b${id})"/>
+   <path d="M50 26 Q 46 44 50 64" fill="none" stroke="#f08aa0" stroke-width="1.6" opacity=".5"/>
+   <ellipse cx="32" cy="66" rx="6.5" ry="4.5" fill="#ff9bb0" opacity=".55"/>
+   <ellipse cx="68" cy="66" rx="6.5" ry="4.5" fill="#ff9bb0" opacity=".55"/>
+   <g fill="#5a4a4f">${eyesMap[mood]||eyesMap.wave}</g>
+   ${mouthMap[mood]||mouthMap.wave}
+   ${zzz}
+  </svg>`;
+}
+function hydrateMascots(scope=document){
+  $$('[data-mascot]',scope).forEach(el=>{
+    if(el.dataset.hydrated) return;
+    el.innerHTML = mascot(el.getAttribute('data-mascot'), +el.getAttribute('data-size')||80);
+    el.dataset.hydrated='1';
+  });
+}
+const styleWave = document.createElement('style');
+styleWave.textContent = '@keyframes wavearm{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}';
+document.head.appendChild(styleWave);
+
+function defaultState(){
+  return {
+    profile:{ name:'', joined: todayStr() },
+    settings:{ accent:'peach', sound:true, notify:false, pomoWork:25, pomoBreak:5 },
+    tasks:[], habits:[], goals:[], countdowns:[], diary:[], wishes:[], cards:[],
+    pomo:{ sessions:0, focusMin:0 },
+  };
+}
+let state = defaultState();
+let view = 'home';
+let tasksFilter = 'today';
+let wishFilter = 'all';
+let diaryMonth = new Date();
+let quoteIdx = (new Date().getDate()*3 + new Date().getMonth()) % QUOTES.length;
+
+let _saveT=null;
+function save(){ clearTimeout(_saveT); _saveT=setTimeout(()=>Store.set('garden-state', state), 220); }
+async function load(){
+  const d = await Store.get('garden-state');
+  const def = defaultState();
+  const merged = d ? Object.assign(def, d) : def;
+  merged.settings = Object.assign(defaultState().settings, (d&&d.settings)||{});
+  merged.profile  = Object.assign(defaultState().profile,  (d&&d.profile)||{});
+  merged.pomo     = Object.assign(defaultState().pomo,     (d&&d.pomo)||{});
+  Object.keys(state).forEach(k=>{ delete state[k]; });
+  Object.assign(state, merged);
+  applyAccent();
+}
+function applyAccent(){ document.documentElement.setAttribute('data-accent', state.settings.accent||'peach'); }
+
+let actx=null;
+function ensureAudio(){ if(!actx){ try{ actx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } }
+function chime(type='ok'){
+  if(!state.settings.sound) return; ensureAudio(); if(!actx) return;
+  const seq = type==='complete'?[[523,0],[659,.09],[784,.18],[1046,.28]]
+            : type==='alert'?[[660,0],[880,.12],[660,.24]]
+            : type==='soft'?[[523,0],[784,.1]]:[[784,0]];
+  const t0=actx.currentTime;
+  seq.forEach(([f,dt])=>{
+    const o=actx.createOscillator(), g=actx.createGain();
+    o.type='sine'; o.frequency.value=f; o.connect(g); g.connect(actx.destination);
+    const s=t0+dt; g.gain.setValueAtTime(0,s); g.gain.linearRampToValueAtTime(.16,s+.02);
+    g.gain.exponentialRampToValueAtTime(.0001,s+.32); o.start(s); o.stop(s+.34);
+  });
+}
+
+const fx = $('#fx'); const fxc = fx.getContext('2d');
+let parts=[], fxRun=false;
+function resizeFx(){ fx.width=innerWidth; fx.height=innerHeight; }
+addEventListener('resize', resizeFx); resizeFx();
+function burst(x,y,n=30){
+  const emos=['🍑','✨','💗','⭐','🌸','🧋','🍀'];
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2, sp=4+Math.random()*7;
+    parts.push({ x,y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp-4, rot:Math.random()*6, vr:(Math.random()-.5)*.3,
+      emo:emos[(Math.random()*emos.length)|0], size:16+Math.random()*14, life:1 });
+  }
+  if(!fxRun){ fxRun=true; requestAnimationFrame(fxLoop); }
+}
+function fxLoop(){
+  fxc.clearRect(0,0,fx.width,fx.height);
+  parts.forEach(p=>{ p.vy+=.22; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr; p.life-=.012; });
+  parts=parts.filter(p=>p.life>0 && p.y<fx.height+40);
+  parts.forEach(p=>{
+    fxc.save(); fxc.globalAlpha=Math.max(0,p.life); fxc.translate(p.x,p.y); fxc.rotate(p.rot);
+    fxc.font=p.size+'px serif'; fxc.textAlign='center'; fxc.textBaseline='middle'; fxc.fillText(p.emo,0,0); fxc.restore();
+  });
+  if(parts.length){ requestAnimationFrame(fxLoop); } else { fxRun=false; fxc.clearRect(0,0,fx.width,fx.height); }
+}
+function celebrate(){ burst(innerWidth/2, innerHeight*0.4, 46); }
+
+function toast(msg, kind=''){
+  const box=$('#toast-root');
+  const t=document.createElement('div'); t.className='toast'; t.innerHTML=esc(msg);
+  box.appendChild(t);
+  setTimeout(()=>{ t.classList.add('out'); setTimeout(()=>t.remove(),360); }, 2400);
+}
+
+function notify(title,body){
+  try{ if('Notification' in window && Notification.permission==='granted'){ new Notification(title,{body}); } }catch(e){}
+}
+
+function openModal(html){ $('#modal-box').innerHTML=html; $('#modal-root').classList.add('open'); hydrateMascots($('#modal-box')); }
+function closeModal(){ $('#modal-root').classList.remove('open'); $('#modal-box').innerHTML=''; }
+
+function buildNav(){
+  const desk=$('#navDesktop'), mob=$('#navMobile');
+  desk.innerHTML = NAV.map(n=>`<a class="nav-item ${view===n.id?'active':''}" data-act="nav" data-view="${n.id}"><span class="ic">${n.icon}</span><span>${n.label}</span></a>`).join('');
+  mob.innerHTML  = NAV.map(n=>`<a class="bn-item ${view===n.id?'active':''}" data-act="nav" data-view="${n.id}"><span class="ic">${n.icon}</span><span>${n.label}</span></a>`).join('');
+  const cur=NAV.find(n=>n.id===view); $('#tbTitle').textContent=cur?cur.label:'花园';
+}
+
+const VIEWS = {};
+
+function render(){
+  buildNav();
+  const fn = VIEWS[view] || VIEWS.home;
+  $('#content').innerHTML = `<div class="fade-up">${fn()}</div>`;
+  hydrateMascots($('#content'));
+  if(view==='pomodoro') bindPomodoro();
+  refreshTimers();
+  $('#content').scrollIntoView({block:'start'});
+  const h=new Date().getHours();
+  $('#sideMascot').dataset.hydrated=''; $('#sideMascot').innerHTML='';
+  $('#sideMascot').setAttribute('data-mascot', h>=22||h<6?'sleep':'happy'); hydrateMascots($('.side-foot'));
+}
+function go(v){ view=v; render(); }
+
+function refreshTimers(){
+  const now=new Date();
+  $$('[data-clock]').forEach(e=> e.textContent = now.toTimeString().slice(0,8));
+  $$('[data-rel]').forEach(e=>{
+    const iso=e.getAttribute('data-rel'); const diff=new Date(iso)-Date.now();
+    e.textContent=relTime(iso); e.classList.remove('over','soon','ok');
+    e.classList.add(diff<0?'over':(diff<3600000?'soon':'ok'));
+  });
+  $$('[data-days]').forEach(e=>{
+    const d=daysBetween(e.getAttribute('data-days'));
+    e.textContent = Math.abs(d);
+  });
+}
+function tickReminders(){
+  let changed=false;
+  state.tasks.forEach(t=>{
+    if(t.due && !t.done && !t.notified && new Date(t.due).getTime()<=Date.now()){
+      t.notified=true; changed=true;
+      toast('⏰ 「'+t.title+'」时间到啦~'); chime('alert'); notify('🍑 任务提醒','「'+t.title+'」时间到啦');
+    }
+  });
+  if(changed) save();
+}
+setInterval(()=>{ refreshTimers(); tickReminders(); }, 1000);
+
+window.__PG = { state, save, go, openModal, closeModal, toast, burst, celebrate, chime, render,
+  VIEWS, get view(){return view;}, set view(v){view=v;}, mascot, hydrateMascots,
+  MOODS, WEATHERS, STICKERS, CARD_THEMES, ICON_PICK, COLOR_PICK, QUOTES, NAV,
+  uid, todayStr, esc, clamp, pad, fmtNiceDate, fmtDateShort, fmtDateCN, relTime, daysBetween, moodOf, themeOf,
+  get tasksFilter(){return tasksFilter;}, set tasksFilter(v){tasksFilter=v;},
+  get wishFilter(){return wishFilter;}, set wishFilter(v){wishFilter=v;},
+  get diaryMonth(){return diaryMonth;}, set diaryMonth(v){diaryMonth=v;},
+  get quoteIdx(){return quoteIdx;}, set quoteIdx(v){quoteIdx=v;},
+  ensureAudio, applyAccent,
+  bindPomodoroRef:(fn)=>{ window.__PG._bindPomodoro=fn; }
+};
+function bindPomodoro(){ if(window.__PG._bindPomodoro) window.__PG._bindPomodoro(); }
+
+(function decor(){
+  const bg=$('#bgDecor');
+  bg.innerHTML='<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>';
+  const petals=['🌸','✿','❀','🍃','✨'];
+  for(let i=0;i<7;i++){
+    const p=document.createElement('div'); p.className='petal'; p.textContent=petals[i%petals.length];
+    p.style.left=(8+Math.random()*84)+'%'; p.style.animationDuration=(11+Math.random()*10)+'s';
+    p.style.animationDelay=(-Math.random()*12)+'s'; p.style.fontSize=(13+Math.random()*10)+'px';
+    bg.appendChild(p);
+  }
+})();
+
+$('#splashMascot').innerHTML = mascot('wave',150);
+['#brandLogo','#tbLogo'].forEach(s=>{ const el=$(s); if(el) el.innerHTML=mascot('happy', s==='#tbLogo'?36:46); });
+(function clouds(){
+  const sp=$('#splash');
+  for(let i=0;i<3;i++){
+    const c=document.createElement('div'); c.className='cloud';
+    const w=70+i*30; c.style.width=w+'px'; c.style.height=(w*0.34)+'px';
+    c.style.top=(12+i*16)+'%'; c.style.animationDuration=(26+i*10)+'s'; c.style.animationDelay=(-i*8)+'s';
+    sp.appendChild(c);
+  }
+})();
+
+$('#enterBtn').addEventListener('click', async ()=>{
+  ensureAudio(); chime('soft');
+  Store.init(); await load();
+  $('#splash').classList.add('hide');
+  setTimeout(()=>{ $('#splash').style.display='none'; }, 800);
+  $('#app').classList.add('show');
+  render();
+});
+
+document.addEventListener('click', e=>{
+  if(e.target.closest('[data-close-modal]')){ closeModal(); return; }
+  const a=e.target.closest('[data-act]'); if(!a) return;
+  const act=a.getAttribute('data-act');
+  if(act==='nav'){ go(a.getAttribute('data-view')); return; }
+  if(window.__PG.ACT && window.__PG.ACT[act]){ window.__PG.ACT[act](a, a.dataset, e); }
+});
+$('#tbQuote').addEventListener('click',()=>{ quoteIdx=(quoteIdx+1)%QUOTES.length; toast('🍀 '+QUOTES[quoteIdx]); });
+
+window.__PG.ACT = {};
+
+})();
+</script>
+
+<script>
+(function(){
+const PG = window.__PG;
+const state = PG.state;
+const { save, render, go, openModal, closeModal, toast, burst, celebrate, chime, mascot,
+  esc, uid, todayStr, clamp, pad, relTime, daysBetween, moodOf, themeOf,
+  MOODS, WEATHERS, STICKERS, CARD_THEMES, ICON_PICK, COLOR_PICK, QUOTES } = PG;
+const VIEWS = PG.VIEWS, ACT = PG.ACT;
+const WD = ['周日','周一','周二','周三','周四','周五','周六'];
+const $  = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+
+function setState(obj){ Object.keys(state).forEach(k=>delete state[k]); Object.assign(state,obj); save(); }
+function fmtDateCN(s){ const d=new Date(s); return (d.getMonth()+1)+'月'+d.getDate()+'日'; }
+function lastNdays(n){ const a=[]; for(let i=n-1;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); a.push(d); } return a; }
+function chunk(arr,n){ const o=[]; for(let i=0;i<arr.length;i+=n) o.push(arr.slice(i,i+n)); return o; }
+function downloadText(name,content){ const b=new Blob([content],{type:'text/plain;charset=utf-8'}); const u=URL.createObjectURL(b); const a=document.createElement('a'); a.href=u; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(u),1500); }
+function shareText(name,text){ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(()=>toast('📋 文本已复制，去分享吧~'),()=>downloadText(name+'.txt',text)); } else { downloadText(name+'.txt',text); toast('📄 已导出文本文件'); } }
+function emptyState(emoji,title,sub){ return `<div class="empty"><div class="em-mascot" data-mascot="happy" data-size="120"></div><h4>${title}</h4><p>${sub||''}</p></div>`; }
+function progPlant(p){ const s=clamp(Math.floor(p*5),0,4); return ['🌱','🌿','🌷','🌸','🍑'][s]; }
+
+function todayTasks(){
+  const t=todayStr();
+  return state.tasks.filter(x=> !x.due || todayStr(new Date(x.due))===t || (!x.done && x.due && new Date(x.due)<Date.now()) );
+}
+function habitStreak(h){ let s=0; const d=new Date(); if(!h.checkins[todayStr(d)]) d.setDate(d.getDate()-1); while(h.checkins[todayStr(d)]){ s++; d.setDate(d.getDate()-1);} return s; }
+
+VIEWS.home = function(){
+  const s=state, now=new Date(), h=now.getHours();
+  const greet = h<6?'夜深啦':h<11?'早上好呀':h<14?'中午好':h<18?'下午好':h<22?'晚上好':'夜深啦';
+  const name = s.profile.name ? ('，'+esc(s.profile.name)) : '';
+  const today=todayStr();
+  const td=s.diary.find(e=>e.date===today); const curMood=td&&td.mood?moodOf(td.mood):null;
+  const tts=todayTasks(); const doneN=tts.filter(t=>t.done).length;
+  const bestStreak=s.habits.reduce((m,hh)=>Math.max(m,habitStreak(hh)),0);
+  const focus=s.pomo.focusMin||0; const focusTxt = focus>=60?(focus/60).toFixed(1)+' h':focus+' 分';
+  const upco = s.countdowns.map(c=>({...c,d:daysBetween(c.date)})).filter(c=>c.d>=0).sort((a,b)=>a.d-b.d)[0];
+  const undone = tts.filter(t=>!t.done).sort((a,b)=> (a.due?new Date(a.due):8e15)-(b.due?new Date(b.due):8e15)).slice(0,4);
+
+  const stat=(ic,bg,v,l)=>`<div class="stat fade-up"><div class="si" style="background:${bg}">${ic}</div><div><div class="sv num">${v}</div><div class="sl">${l}</div></div></div>`;
+
+  return `
+  <div class="panel" style="background:linear-gradient(120deg,rgba(255,255,255,.78),rgba(255,242,247,.7));overflow:hidden">
+    <div class="flex between aic wrap gap">
+      <div>
+        <div class="font-display" style="font-size:30px;color:#5f5470">${greet}${name} 🍑</div>
+        <p class="muted" style="margin:8px 0 0;font-size:15px">${PG.fmtNiceDate(now)}　·　<b class="num" data-clock style="font-size:18px;color:var(--accent-ink)">00:00:00</b></p>
+        <p class="font-hand" style="font-size:20px;color:#7a6b86;margin:14px 0 0">「${esc(QUOTES[PG.quoteIdx])}」</p>
+      </div>
+      <div data-mascot="${h>=22||h<6?'sleep':'wave'}" data-size="120" style="flex:none"></div>
+    </div>
+    <div style="margin-top:18px">
+      <div class="muted" style="font-size:13px;font-weight:700;margin-bottom:8px">今天的心情是？</div>
+      <div class="mood-pick">${MOODS.map(m=>`<div class="mood-opt ${curMood&&curMood.key===m.key?'on':''}" data-act="set-mood" data-key="${m.key}"><span class="e">${m.e}</span><small>${m.label}</small></div>`).join('')}</div>
+    </div>
+  </div>
+  <div class="grid g4" style="margin-top:16px">
+    ${stat('📝','#dcefff','<span data-x>'+doneN+'</span>/'+tts.length, '今日待办完成')}
+    ${stat('🔥','#ffe0cf', bestStreak, '最长连续打卡')}
+    ${stat('🍅','#ffd9e0', focusTxt, '累计专注')}
+    ${stat('📖','#e8ddff', s.diary.length, '日记篇数')}
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card">
+      <div class="section-title">📝 今日待办 <span class="badge">${undone.length} 件未完成</span></div>
+      ${undone.length? undone.map(t=>taskRow(t)).join('') : '<p class="muted center" style="padding:18px 0">今天没有待办啦，享受悠闲时光 ✨</p>'}
+      <div class="flex gap" style="margin-top:12px">
+        <input class="field" id="home-task" data-enter="add-task-home" placeholder="快速添加一件小事…" style="flex:1">
+        <button class="btn btn-accent" data-act="add-task-home">添加</button>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card" style="background:linear-gradient(135deg,#fff7e6,#ffeef4)">
+        <div class="section-title">🍀 今日治愈语录</div>
+        <p class="font-hand" style="font-size:23px;line-height:1.7;color:#6b6175;margin:6px 0 14px">${esc(QUOTES[PG.quoteIdx])}</p>
+        <div class="flex gap wrap">
+          <button class="btn btn-soft btn-sm" data-act="refresh-quote">🔄 换一句</button>
+          <button class="btn btn-soft btn-sm" data-act="wall-quote">🖼️ 生成壁纸</button>
+        </div>
+      </div>
+      ${upco? `<div class="cd-card" style="background:linear-gradient(135deg,#cdeeff,#e9f7ff)">
+        <div class="flex between aic"><div class="muted" style="font-weight:700">⏳ 最近的期待</div><div style="font-size:26px">${upco.icon||'📅'}</div></div>
+        <div style="margin-top:8px;font-weight:700;color:#4a6f8f">${esc(upco.title)}</div>
+        <div style="margin-top:6px"><span class="cd-big num" data-days="${upco.date}">${Math.abs(upco.d)}</span> <span class="cd-unit">${upco.d===0?'就是今天！':'天后'}</span></div>
+      </div>`:`<div class="card center"><div data-mascot="happy" data-size="70" style="margin:0 auto"></div><p class="muted" style="margin:8px 0 0;font-size:13px">添加一个倒计时，期待美好的日子吧~</p><button class="btn btn-soft btn-sm mt" data-act="nav" data-view="countdown">去添加 →</button></div>`}
+    </div>
+  </div>`;
+};
+
+function taskRow(t){
+  const pri = t.pri==='high'?'pri-high':t.pri==='low'?'pri-low':'pri-mid';
+  const priLabel = {high:'重要',mid:'一般',low:'随意'}[t.pri||'mid'];
+  return `<div class="task ${pri} ${t.done?'done':''}">
+    <div class="check ${t.done?'on':''}" data-act="toggle-task" data-id="${t.id}">${t.done?'✓':''}</div>
+    <div class="tk-body">
+      <div class="tk-title">${esc(t.title)}</div>
+      <div class="tk-meta">
+        <span class="tag">${priLabel}</span>
+        ${t.cat?`<span class="tag" style="background:#e8f4ff;color:#4a7fa5">${esc(t.cat)}</span>`:''}
+        ${t.due?`<span class="tk-cd" data-rel="${t.due}">…</span>`:'<span class="muted">无时间</span>'}
+      </div>
+    </div>
+    <button class="icon-btn" data-act="edit-task" data-id="${t.id}" style="width:32px;height:32px;font-size:13px">✎</button>
+    <button class="icon-btn" data-act="del-task" data-id="${t.id}" style="width:32px;height:32px;font-size:13px">🗑️</button>
+  </div>`;
+}
+VIEWS.tasks = function(){
+  const f=PG.tasksFilter; let list;
+  if(f==='done') list=state.tasks.filter(t=>t.done);
+  else if(f==='all') list=state.tasks.slice();
+  else list=todayTasks();
+  list.sort((a,b)=> (a.done-b.done) || ((a.due?new Date(a.due):8e15)-(b.due?new Date(b.due):8e15)) );
+  return `
+  <div class="view-head"><div><h2><span class="he">📝</span>待办事务</h2><p class="view-sub">把要做的小事交给小桃，到点会轻轻提醒你哦</p></div>
+    <div class="view-actions"><button class="btn ${PG.state.settings.notify?'btn-soft':'btn-ghost'}" data-act="req-notify">${PG.state.settings.notify?'🔔 提醒已开启':'🔕 开启提醒'}</button></div>
+  </div>
+  <div class="card mb">
+    <div class="row">
+      <input class="field" id="t-title" data-enter="add-task" placeholder="要做点什么呢？" style="flex:2">
+      <input class="field" id="t-due" type="datetime-local" style="flex:1.4">
+      <select class="field" id="t-pri" style="flex:.8"><option value="mid">🟡 一般</option><option value="high">🔴 重要</option><option value="low">🟢 随意</option></select>
+      <input class="field" id="t-cat" placeholder="分类(可选)" style="flex:1">
+      <button class="btn btn-accent" data-act="add-task" style="flex:none">＋ 添加</button>
+    </div>
+  </div>
+  <div class="flex between aic wrap mb">
+    <div class="tabs">
+      <button class="tab ${f==='today'?'on':''}" data-act="filter-task" data-f="today">今天</button>
+      <button class="tab ${f==='all'?'on':''}" data-act="filter-task" data-f="all">全部</button>
+      <button class="tab ${f==='done'?'on':''}" data-act="filter-task" data-f="done">已完成</button>
+    </div>
+    <span class="muted" style="font-size:13px">共 ${list.length} 项</span>
+  </div>
+  <div class="stagger">${ list.length? list.map(taskRow).join('') : emptyState('','这里空空的~','点上面添加你的第一件待办吧') }</div>`;
+};
+
+let pomo = { running:false, started:false, mode:'work', remain: (state.settings.pomoWork||25)*60, total:(state.settings.pomoWork||25)*60, taskId:null, endAt:0, iv:null };
+function pomoTotal(mode){ return (mode==='work'?(state.settings.pomoWork||25):(state.settings.pomoBreak||5))*60; }
+function pomoFmt(sec){ return pad(Math.floor(sec/60))+':'+pad(sec%60); }
+function pomoStart(){
+  if(pomo.running) return;
+  pomo.running=true; pomo.started=true; pomo.endAt=Date.now()+pomo.remain*1000;
+  pomo.iv=setInterval(pomoTickFn,250); updatePomoDOM();
+}
+function pomoPause(){ pomo.running=false; clearInterval(pomo.iv); pomo.iv=null; updatePomoDOM(); }
+function pomoReset(){ pomoPause(); pomo.remain=pomoTotal(pomo.mode); pomo.total=pomoTotal(pomo.mode); updatePomoDOM(); }
+function pomoSwitch(mode){ pomoPause(); pomo.mode=mode; pomo.total=pomoTotal(mode); pomo.remain=pomoTotal(mode); updatePomoDOM(); }
+function pomoSkip(){ pomoComplete(true); }
+function pomoTickFn(){
+  pomo.remain = Math.max(0, Math.round((pomo.endAt-Date.now())/1000));
+  if(pomo.remain<=0){ pomoComplete(false); return; }
+  updatePomoDOM();
+}
+function pomoComplete(skipped){
+  const wasWork = pomo.mode==='work';
+  pomoPause();
+  if(wasWork && !skipped){
+    state.pomo.sessions=(state.pomo.sessions||0)+1;
+    state.pomo.focusMin=(state.pomo.focusMin||0)+(state.settings.pomoWork||25);
+    save(); celebrate(); chime('complete'); toast('🍅 完成一个番茄！真棒~');
+    if(pomo.taskId){ const t=state.tasks.find(x=>x.id===pomo.taskId); if(t) toast('专注于「'+t.title+'」+1 🌟'); }
+  } else if(!wasWork && !skipped){ chime('soft'); toast('🌿 休息结束，继续加油！'); }
+  pomo.mode = wasWork?'break':'work';
+  pomo.total=pomoTotal(pomo.mode); pomo.remain=pomoTotal(pomo.mode);
+  if(PG.view==='pomodoro') render();
+}
+function updatePomoDOM(){
+  const time=$('#pomoTime'); if(!time) return;
+  time.textContent=pomoFmt(pomo.remain);
+  const ring=$('#pomoArc'); if(ring){ const C=2*Math.PI*130; const prog=1-pomo.remain/pomo.total; ring.style.strokeDashoffset=C*(1-prog); }
+  const pl=$('#pomoPlant'); if(pl){ pl.textContent = pomo.mode==='work'? progPlant(1-pomo.remain/pomo.total) : '☕'; }
+  const md=$('#pomoMode'); if(md) md.textContent = pomo.mode==='work'?'专注中':'休息中';
+  const sb=$('#pomoStartBtn'); if(sb) sb.innerHTML = pomo.running?'⏸ 暂停':'▶ 开始';
+}
+VIEWS.pomodoro = function(){
+  if(!pomo.running && !pomo.started){ pomo.total=pomoTotal(pomo.mode); pomo.remain=pomoTotal(pomo.mode); }
+  const C=2*Math.PI*130; const prog=1-pomo.remain/pomo.total;
+  const undone=state.tasks.filter(t=>!t.done);
+  const ringColor = pomo.mode==='work'?'url(#pgWorkGrad)':'url(#pgBreakGrad)';
+  return `
+  <div class="view-head"><div><h2><span class="he">🍅</span>番茄钟</h2><p class="view-sub">专注 ${state.settings.pomoWork||25} 分钟，再休息 ${state.settings.pomoBreak||5} 分钟，让小桃慢慢成熟</p></div></div>
+  <div class="grid g2">
+    <div class="card center" style="background:linear-gradient(135deg,#fff7fa,#eef8ff)">
+      <div class="tabs" style="margin-bottom:18px">
+        <button class="tab ${pomo.mode==='work'?'on':''}" data-act="pomo-mode" data-m="work">🍅 专注</button>
+        <button class="tab ${pomo.mode==='break'?'on':''}" data-act="pomo-mode" data-m="break">☕ 休息</button>
+      </div>
+      <div style="position:relative;width:300px;height:300px;margin:0 auto">
+        <svg width="300" height="300" viewBox="0 0 300 300" style="transform:rotate(-90deg)">
+          <defs>
+            <linearGradient id="pgWorkGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9eb5"/><stop offset="1" stop-color="#ff8aa6"/></linearGradient>
+            <linearGradient id="pgBreakGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fe0c4"/><stop offset="1" stop-color="#5fcfa6"/></linearGradient>
+          </defs>
+          <circle cx="150" cy="150" r="130" fill="none" stroke="#f1eaf0" stroke-width="18"/>
+          <circle id="pomoArc" cx="150" cy="150" r="130" fill="none" stroke="${ringColor}" stroke-width="18" stroke-linecap="round"
+            stroke-dasharray="${C}" stroke-dashoffset="${C*(1-prog)}" style="transition:stroke-dashoffset .3s"/>
+        </svg>
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+          <div id="pomoPlant" style="font-size:40px;line-height:1">${pomo.mode==='work'?progPlant(prog):'☕'}</div>
+          <div id="pomoTime" class="num" style="font-size:58px;font-weight:800;color:#5f5470;line-height:1.1">${pomoFmt(pomo.remain)}</div>
+          <div id="pomoMode" class="muted" style="font-weight:700;letter-spacing:2px">${pomo.mode==='work'?'专注中':'休息中'}</div>
+        </div>
+      </div>
+      <div class="flex gap center" style="justify-content:center;margin-top:22px">
+        <button class="btn btn-accent" id="pomoStartBtn" data-act="pomo-toggle">${pomo.running?'⏸ 暂停':'▶ 开始'}</button>
+        <button class="btn btn-ghost" data-act="pomo-reset">↺ 重置</button>
+        <button class="btn btn-ghost" data-act="pomo-skip">⏭ 跳过</button>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card">
+        <div class="section-title">🌟 今日战绩</div>
+        <div class="flex gap" style="text-align:center">
+          <div style="flex:1"><div class="num" style="font-size:34px;font-weight:800;color:var(--accent-ink)">${state.pomo.sessions||0}</div><div class="muted" style="font-size:13px">今日番茄 🍅</div></div>
+          <div style="flex:1"><div class="num" style="font-size:34px;font-weight:800;color:var(--accent-ink)">${state.pomo.focusMin||0}</div><div class="muted" style="font-size:13px">累计专注(分)</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-title">🎯 此刻专注于</div>
+        <select class="field" data-act="pomo-task" id="pomoTaskSel">
+          <option value="">（自由专注）</option>
+          ${undone.map(t=>`<option value="${t.id}" ${pomo.taskId===t.id?'selected':''}>${esc(t.title)}</option>`).join('')}
+        </select>
+        <p class="muted" style="font-size:13px;margin:12px 0 0">${pomo.taskId?'正在为这件事努力 ✨':'选一个待办，让专注更有方向~'}</p>
+      </div>
+      <div class="card">
+        <div class="section-title">⚙️ 时长设置</div>
+        <div class="row">
+          <div><label class="lab">专注(分钟)</label><input class="field num" id="pomoWork" type="number" min="1" max="120" value="${state.settings.pomoWork||25}"></div>
+          <div><label class="lab">休息(分钟)</label><input class="field num" id="pomoBreak" type="number" min="1" max="60" value="${state.settings.pomoBreak||5}"></div>
+        </div>
+        <button class="btn btn-soft btn-sm mt" data-act="pomo-save-set">保存设置</button>
+      </div>
+    </div>
+  </div>`;
+};
+PG.bindPomodoroRef(function(){ updatePomoDOM(); });
+
+VIEWS.habits = function(){
+  const days=lastNdays(7); const today=todayStr();
+  const cards = state.habits.map(h=>{
+    const streak=habitStreak(h); const total=Object.keys(h.checkins||{}).length; const doneToday=!!h.checkins[today];
+    return `<div class="habit">
+      <div class="habit-top">
+        <div class="habit-ic" style="background:${h.color||'#ffd9e0'}">${h.icon||'🌱'}</div>
+        <div style="flex:1"><h4>${esc(h.name)}</h4><div class="streak">🔥 连续 ${streak} 天　·　共 ${total} 次</div></div>
+        <button class="icon-btn" data-act="habit-record" data-id="${h.id}" style="width:32px;height:32px;font-size:13px">📅</button>
+        <button class="icon-btn" data-act="del-habit" data-id="${h.id}" style="width:32px;height:32px;font-size:13px">🗑️</button>
+      </div>
+      <div class="week">${days.map(d=>{const ds=todayStr(d);return `<div class="day ${h.checkins[ds]?'done':''} ${ds===today?'today':''}"><div class="dot">${h.checkins[ds]?'✓':''}</div><small>${WD[d.getDay()].slice(1)}</small></div>`;}).join('')}</div>
+      <button class="checkbtn ${doneToday?'done':''}" data-act="check-habit" data-id="${h.id}">${doneToday?'✓ 今天已打卡':'打卡 +1'}</button>
+    </div>`;
+  }).join('');
+  return `
+  <div class="view-head"><div><h2><span class="he">🌱</span>打卡清单</h2><p class="view-sub">每天浇浇水，看看好习惯慢慢发芽长大</p></div>
+    <div class="view-actions"><button class="btn btn-accent" data-act="new-habit">＋ 新建打卡</button></div>
+  </div>
+  ${state.habits.length? `<div class="grid g3 stagger">${cards}</div>` : emptyState('','还没有打卡项目~','培养一个小习惯吧：早睡、喝水、读书…')}`;
+};
+
+VIEWS.goals = function(){
+  const cards=state.goals.map(g=>{
+    const p = g.target>0 ? clamp(g.current/g.target,0,1) : 0;
+    const pct=Math.round(p*100); const done=g.done||p>=1;
+    return `<div class="card ${done?'':''}" style="${done?'background:linear-gradient(135deg,#e9fbf3,#f3fff9)':''}">
+      <div class="flex between aic"><div style="font-size:30px">${done?'🏆':progPlant(p)}</div>
+        <div class="flex gap"><button class="icon-btn" data-act="edit-goal" data-id="${g.id}" style="width:30px;height:30px;font-size:12px">✎</button><button class="icon-btn" data-act="del-goal" data-id="${g.id}" style="width:30px;height:30px;font-size:12px">🗑️</button></div>
+      </div>
+      <h4 style="margin:10px 0 4px;color:#5f5470;font-size:17px">${esc(g.title)}</h4>
+      ${g.note?`<p class="muted" style="font-size:13px;margin:0 0 10px">${esc(g.note)}</p>`:''}
+      <div class="flex between aic" style="margin:6px 0"><span class="num" style="font-weight:800;color:var(--accent-ink)">${g.current} / ${g.target} ${esc(g.unit||'')}</span><span class="muted num">${pct}%</span></div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="flex between aic" style="margin-top:14px">
+        <div class="flex gap">
+          <button class="btn btn-soft btn-sm" data-act="goal-inc" data-id="${g.id}" data-amt="1">＋1</button>
+          <button class="btn btn-ghost btn-sm" data-act="goal-inc" data-id="${g.id}" data-amt="ask">自定义</button>
+        </div>
+        ${g.deadline?`<span class="muted" style="font-size:12.5px">📅 还剩 <b class="num" data-days="${g.deadline}">0</b> 天</span>`:''}
+      </div>
+    </div>`;
+  }).join('');
+  return `
+  <div class="view-head"><div><h2><span class="he">🎯</span>目标记录</h2><p class="view-sub">把心里的目标种下，一点一点看它开花结果</p></div>
+    <div class="view-actions"><button class="btn btn-accent" data-act="new-goal">＋ 新建目标</button></div>
+  </div>
+  ${state.goals.length? `<div class="grid g3 stagger">${cards}</div>` : emptyState('','还没有目标哦~','读 12 本书、跑步 100 公里…种一个吧！')}`;
+};
+
+VIEWS.countdown = function(){
+  const list=state.countdowns.map(c=>({...c,d:daysBetween(c.date)})).sort((a,b)=>{
+    const au=a.d>=0?0:1, bu=b.d>=0?0:1; return au-bu || Math.abs(a.d)-Math.abs(b.d);
+  });
+  const cards=list.map((c,i)=>{
+    const th=CARD_THEMES[i%CARD_THEMES.length];
+    const label = c.d===0?'就是今天！':(c.d>0?'天后':'天前(已过)');
+    return `<div class="cd-card" style="background:linear-gradient(135deg,${th.from},${th.to})">
+      <div class="flex between aic"><div style="font-size:30px">${c.icon||'📅'}</div>
+        <button class="icon-btn" data-act="del-cd" data-id="${c.id}" style="width:30px;height:30px;font-size:12px;background:rgba(255,255,255,.6)">🗑️</button></div>
+      <div style="font-weight:700;margin-top:10px;color:#5a5066">${esc(c.title)}</div>
+      <div style="margin-top:8px"><span class="cd-big num" data-days="${c.date}">${Math.abs(c.d)}</span> <span class="cd-unit">${label}</span></div>
+      <div class="muted" style="font-size:12.5px;margin-top:6px">🗓️ ${fmtDateCN(c.date)} ${WD[new Date(c.date).getDay()]}</div>
+    </div>`;
+  }).join('');
+  return `
+  <div class="view-head"><div><h2><span class="he">⏳</span>倒计时</h2><p class="view-sub">数着日子，奔向每一个值得期待的瞬间</p></div>
+    <div class="view-actions"><button class="btn btn-accent" data-act="new-cd">＋ 新建倒计时</button></div>
+  </div>
+  ${list.length? `<div class="grid g3 stagger">${cards}</div>` : emptyState('','还没有倒计时~','生日、考试、旅行…为期待加上日期吧')}`;
+};
+
+function buildCalendar(){
+  const m=PG.diaryMonth; const y=m.getFullYear(), mo=m.getMonth();
+  const first=new Date(y,mo,1).getDay(); const days=new Date(y,mo+1,0).getDate();
+  const today=todayStr();
+  let cells='';
+  ['日','一','二','三','四','五','六'].forEach(w=>cells+=`<div class="wd">${w}</div>`);
+  for(let i=0;i<first;i++) cells+='<div class="cell empty"></div>';
+  for(let d=1;d<=days;d++){
+    const ds=y+'-'+pad(mo+1)+'-'+pad(d); const e=state.diary.find(x=>x.date===ds);
+    const md=e&&e.mood?moodOf(e.mood):null;
+    cells+=`<div class="cell ${ds===today?'today':''}" ${e?`data-act="read-diary" data-id="${e.id}" style="cursor:pointer"`:''}>${md?`<span class="e">${md.e}</span>`:`<span>${d}</span>`}</div>`;
+  }
+  return cells;
+}
+VIEWS.diary = function(){
+  const m=PG.diaryMonth;
+  const monthEntries=state.diary.filter(e=>{const d=new Date(e.date);return d.getFullYear()===m.getFullYear()&&d.getMonth()===m.getMonth();});
+  const moodCount={}; monthEntries.forEach(e=>{if(e.mood)moodCount[e.mood]=(moodCount[e.mood]||0)+1;});
+  const maxC=Math.max(1,...Object.values(moodCount));
+  const recent=state.diary.slice().sort((a,b)=>b.date<a.date?-1:1).slice(0,20);
+  return `
+  <div class="view-head"><div><h2><span class="he">📖</span>心情日记</h2><p class="view-sub">写下今天的小情绪，让心事都有地方安放</p></div>
+    <div class="view-actions"><button class="btn btn-accent" data-act="new-diary">✍️ 写日记</button></div>
+  </div>
+  <div class="grid g2 mb">
+    <div class="card">
+      <div class="flex between aic mb"><div class="section-title" style="margin:0">🗓️ ${m.getFullYear()} 年 ${m.getMonth()+1} 月</div>
+        <div class="flex gap"><button class="icon-btn" data-act="cal-prev" style="width:32px;height:32px">‹</button><button class="icon-btn" data-act="cal-next" style="width:32px;height:32px">›</button></div></div>
+      <div class="cal">${buildCalendar()}</div>
+    </div>
+    <div class="card">
+      <div class="section-title">📊 本月心情</div>
+      ${Object.keys(moodCount).length? MOODS.filter(m=>moodCount[m.key]).map(m=>`
+        <div class="flex aic gap" style="margin:9px 0"><span style="font-size:20px;width:26px">${m.e}</span><span class="muted" style="width:40px;font-size:13px">${m.label}</span>
+          <div class="bar" style="flex:1"><i style="width:${Math.round(moodCount[m.key]/maxC*100)}%;background:${m.c}"></i></div>
+          <span class="num muted" style="width:24px;text-align:right">${moodCount[m.key]}</span></div>`).join('')
+        : '<p class="muted center" style="padding:24px 0">这个月还没有记录，写一篇看看吧~</p>'}
+    </div>
+  </div>
+  <div class="section-title">🌙 最近的日记</div>
+  <div class="stagger">${ recent.length? recent.map(e=>{const md=e.mood?moodOf(e.mood):null;return `
+    <div class="diary-entry">
+      <div class="de-head"><span class="de-mood">${md?md.e:'📝'}</span><span class="de-date">${fmtDateCN(e.date)} ${WD[new Date(e.date).getDay()]}</span>${e.weather?`<span style="font-size:18px">${e.weather}</span>`:''}<span style="flex:1"></span>
+        <button class="icon-btn" data-act="edit-diary" data-id="${e.id}" style="width:30px;height:30px;font-size:12px">✎</button>
+        <button class="icon-btn" data-act="export-diary" data-id="${e.id}" style="width:30px;height:30px;font-size:12px">🖼️</button>
+        <button class="icon-btn" data-act="del-diary" data-id="${e.id}" style="width:30px;height:30px;font-size:12px">🗑️</button>
+      </div>
+      <div class="de-text">${e.content?esc(e.content):'<span style="color:#cbbfce">（只记录了心情）</span>'}</div>
+    </div>`;}).join('') : emptyState('','日记本还是空白的~','点「写日记」记录今天的心情吧') }</div>`;
+};
+
+VIEWS.wishes = function(){
+  const wishing=state.wishes.filter(w=>!w.fulfilled);
+  const done=state.wishes.filter(w=>w.fulfilled);
+  const jarStars = done.slice(0,12).map((_,i)=>`<span style="position:absolute;left:${20+ (i%4)*32}px;bottom:${30+Math.floor(i/4)*34}px;font-size:${18+ (i%3)*4}px;animation:floaty ${3+i%3}s ease-in-out ${i*.2}s infinite">⭐</span>`).join('');
+  const row=(w)=>`<div class="wish ${w.fulfilled?'done':''}">
+    <span class="star" data-act="toggle-wish" data-id="${w.id}" style="cursor:pointer">${w.fulfilled?'🌟':'⭐'}</span>
+    <span class="wish-txt">${esc(w.text)}${w.fulfilled&&w.fulfilledAt?`<br><small class="muted">实现于 ${fmtDateCN(w.fulfilledAt)} 🎉</small>`:''}</span>
+    <button class="icon-btn" data-act="del-wish" data-id="${w.id}" style="width:30px;height:30px;font-size:12px">🗑️</button>
+  </div>`;
+  return `
+  <div class="view-head"><div><h2><span class="he">⭐</span>心愿单</h2><p class="view-sub">把愿望写进星星罐，等待它们一颗颗发亮</p></div></div>
+  <div class="grid g2 mb">
+    <div class="card">
+      <div class="section-title">✨ 许个新愿望</div>
+      <div class="flex gap"><input class="field" id="wish-input" data-enter="add-wish" placeholder="我希望…" style="flex:1"><button class="btn btn-accent" data-act="add-wish">许愿</button></div>
+      <div class="mt" style="margin-top:18px">
+        <div class="muted" style="font-weight:700;font-size:13px;margin-bottom:8px">💭 心愿中（${wishing.length}）</div>
+        ${wishing.length? wishing.map(row).join('') : '<p class="muted center" style="padding:14px 0">还没有心愿，许一个吧~</p>'}
+      </div>
+    </div>
+    <div class="card" style="background:linear-gradient(135deg,#eef6ff,#fff)">
+      <div class="section-title">🫙 星星罐 <span class="badge">已实现 ${done.length}</span></div>
+      <div class="jar-wrap"><div class="jar"><div style="position:absolute;inset:0;border:4px solid rgba(160,200,235,.5);border-top:none;border-radius:0 0 60px 60px;background:rgba(205,235,255,.25)"></div><div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:70px;height:14px;background:rgba(160,200,235,.5);border-radius:8px"></div>${done.length?jarStars:'<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9fb9d6">实现的心愿会变成星星✨</span>'}</div></div>
+      ${done.length? `<div class="mt" style="margin-top:14px"><div class="muted" style="font-weight:700;font-size:13px;margin-bottom:8px">🎉 已实现</div>${done.map(row).join('')}</div>`:''}
+    </div>
+  </div>`;
+};
+
+let cardDraft=null;
+VIEWS.journal = function(){
+  const cards=state.cards.slice().sort((a,b)=>b.createdAt-a.createdAt);
+  const grid=cards.map(c=>{const th=themeOf(c.theme);return `<div class="scard" style="background:linear-gradient(135deg,${th.from},${th.to});color:${th.ink}" data-act="view-card" data-id="${c.id}">
+    <div class="tape"></div>
+    <div class="sc-date">${fmtDateCN(c.date)} · ${WD[new Date(c.date).getDay()]}</div>
+    <div class="sc-stickers">${c.stickers.join(' ')||'🍑'}</div>
+    <div class="sc-cap">${esc(c.caption||'记录这美好的一天～')}</div>
+  </div>`;}).join('');
+  return `
+  <div class="view-head"><div><h2><span class="he">🎀</span>手帐相册</h2><p class="view-sub">用贴纸记录吃喝玩乐，自动生成好看的回忆卡片</p></div>
+    <div class="view-actions">
+      <button class="btn btn-ghost" data-act="wall-quote">🖼️ 生成壁纸</button>
+      <button class="btn btn-accent" data-act="new-card">＋ 制作记录卡</button>
+    </div>
+  </div>
+  ${cards.length? `<div class="grid g3 stagger">${grid}</div>` : emptyState('','相册空空的~','制作第一张手帐卡，开始收藏小日子吧') }`;
+};
+
+function cardEditorHTML(){
+  const d=cardDraft;
+  const th=themeOf(d.theme);
+  const stk = Object.entries(STICKERS).map(([cat,arr])=>`
+    <div style="margin-bottom:10px"><div class="muted" style="font-size:12px;font-weight:700;margin-bottom:6px">${cat}</div>
+    <div class="sticker-grid">${arr.map(e=>`<div class="sticker ${d.stickers.includes(e)?'on':''}" data-st="${e}">${e}</div>`).join('')}</div></div>`).join('');
+  return `
+  <h3>🎀 制作记录卡</h3><p class="m-sub">选贴纸、写心情，小桃帮你拼成好看的卡片</p>
+  <button class="icon-btn modal-x" data-close-modal>✕</button>
+  <div class="field-group"><label class="lab">日期</label><input class="field" id="cd-date" type="date" value="${d.date}"></div>
+  <div class="field-group"><label class="lab">今天的贴纸</label>
+    <div class="tray" id="cd-tray">${d.stickers.length? d.stickers.map(e=>`<span class="t-st" data-rm="${e}">${e}</span>`).join('') : '<span class="ph">点下面的贴纸添加进来吧~</span>'}</div>
+  </div>
+  <div style="max-height:170px;overflow:auto;margin-bottom:14px;padding-right:6px">${stk}</div>
+  <div class="field-group"><label class="lab">写点什么</label><textarea class="field" id="cd-cap" placeholder="今天吃了好吃的，去散步啦…">${esc(d.caption||'')}</textarea></div>
+  <div class="field-group"><label class="lab">卡片配色</label><div class="flex gap wrap" id="cd-themes">${CARD_THEMES.map(t=>`<button class="chip ${d.theme===t.key?'on':''}" data-th="${t.key}" style="${d.theme===t.key?'':'background:linear-gradient(135deg,'+t.from+','+t.to+');color:'+t.ink}">${t.name}</button>`).join('')}</div></div>
+  <div class="field-group"><label class="lab">预览</label>
+    <div id="cd-preview" class="scard" style="background:linear-gradient(135deg,${th.from},${th.to});color:${th.ink}">
+      <div class="tape"></div>
+      <div class="sc-date">${fmtDateCN(d.date)} · ${WD[new Date(d.date).getDay()]}</div>
+      <div class="sc-stickers">${d.stickers.join(' ')||'🍑'}</div>
+      <div class="sc-cap">${esc(d.caption||'记录这美好的一天～')}</div>
+    </div>
+  </div>
+  <div class="m-actions"><button class="btn btn-ghost" data-close-modal>取消</button><button class="btn btn-accent" data-act="save-card">保存到相册</button></div>`;
+}
+function refreshCardPreview(){
+  const d=cardDraft, th=themeOf(d.theme);
+  const pv=$('#cd-preview'); if(pv){ pv.style.background=`linear-gradient(135deg,${th.from},${th.to})`; pv.style.color=th.ink;
+    pv.querySelector('.sc-date').textContent=fmtDateCN(d.date)+' · '+WD[new Date(d.date).getDay()];
+    pv.querySelector('.sc-stickers').textContent=d.stickers.join(' ')||'🍑';
+    pv.querySelector('.sc-cap').textContent=d.caption||'记录这美好的一天～'; }
+  const tray=$('#cd-tray'); if(tray){ tray.innerHTML = d.stickers.length? d.stickers.map(e=>`<span class="t-st" data-rm="${e}">${e}</span>`).join('') : '<span class="ph">点下面的贴纸添加进来吧~</span>'; }
+}
+function bindCardEditor(){
+  $$('#modal-box .sticker').forEach(el=>el.addEventListener('click',()=>{
+    const e=el.getAttribute('data-st'); const i=cardDraft.stickers.indexOf(e);
+    if(i>=0) cardDraft.stickers.splice(i,1); else { if(cardDraft.stickers.length>=10){toast('贴纸最多 10 个哦~');return;} cardDraft.stickers.push(e); }
+    el.classList.toggle('on'); refreshCardPreview();
+  }));
+  const tray=$('#cd-tray'); if(tray) tray.addEventListener('click',ev=>{const t=ev.target.closest('[data-rm]'); if(t){const e=t.getAttribute('data-rm'); const i=cardDraft.stickers.indexOf(e); if(i>=0)cardDraft.stickers.splice(i,1); $$('#modal-box .sticker').forEach(s=>{if(s.getAttribute('data-st')===e)s.classList.remove('on');}); refreshCardPreview();}});
+  const cap=$('#cd-cap'); if(cap) cap.addEventListener('input',()=>{cardDraft.caption=cap.value; refreshCardPreview();});
+  const dt=$('#cd-date'); if(dt) dt.addEventListener('change',()=>{cardDraft.date=dt.value; refreshCardPreview();});
+  const themes=$('#cd-themes'); if(themes) themes.addEventListener('click',ev=>{const b=ev.target.closest('[data-th]'); if(!b)return; cardDraft.theme=b.getAttribute('data-th');
+    $$('#cd-themes .chip').forEach(c=>{c.classList.remove('on'); const k=c.getAttribute('data-th'); const tt=themeOf(k); c.style.background=`linear-gradient(135deg,${tt.from},${tt.to})`; c.style.color=tt.ink;});
+    b.classList.add('on'); b.style.background=''; b.style.color=''; refreshCardPreview();});
+}
+
+VIEWS.settings = function(){
+  const s=state.settings;
+  const accents=[['peach','桃粉','#ff8aa6'],['sky','天蓝','#5fb6ea'],['mint','薄荷','#54c8a0'],['taro','香芋','#a385e6']];
+  const storeMsg = window.storage ? '✅ 数据已自动保存到本地，随时回来都在~' : '💡 当前仅在本次会话保存，建议用「导出数据」定期备份';
+  return `
+  <div class="view-head"><div><h2><span class="he">⚙️</span>设置</h2><p class="view-sub">把花园调成你最喜欢的样子</p></div></div>
+  <div class="grid g2">
+    <div class="card">
+      <div class="section-title">🐣 个人</div>
+      <label class="lab">你的昵称（小桃会这样称呼你）</label>
+      <div class="flex gap"><input class="field" id="set-name" value="${esc(state.profile.name)}" placeholder="比如：小桃" style="flex:1"><button class="btn btn-accent" data-act="save-name">保存</button></div>
+      <p class="muted" style="font-size:12.5px;margin-top:10px">加入花园：${state.profile.joined}</p>
+    </div>
+    <div class="card">
+      <div class="section-title">🎨 主题色</div>
+      <div class="flex gap wrap">${accents.map(([k,n,c])=>`<button class="chip ${s.accent===k?'on':''}" data-act="set-accent" data-a="${k}" style="${s.accent===k?'':'background:'+c+'22;color:'+c}"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${c};margin-right:6px;vertical-align:middle"></span>${n}</button>`).join('')}</div>
+    </div>
+    <div class="card">
+      <div class="section-title">🔔 提醒与声音</div>
+      <div class="flex between aic" style="margin:8px 0"><span>音效反馈</span><button class="chip ${s.sound?'on':''}" data-act="toggle-sound">${s.sound?'🔊 已开启':'🔇 已关闭'}</button></div>
+      <div class="flex between aic" style="margin:8px 0"><span>浏览器到点提醒</span><button class="chip ${s.notify?'on':''}" data-act="req-notify">${s.notify?'🔔 已开启':'开启'}</button></div>
+    </div>
+    <div class="card">
+      <div class="section-title">🍅 番茄钟默认</div>
+      <div class="row"><div><label class="lab">专注(分)</label><input class="field num" id="set-work" type="number" min="1" max="120" value="${s.pomoWork||25}"></div><div><label class="lab">休息(分)</label><input class="field num" id="set-break" type="number" min="1" max="60" value="${s.pomoBreak||5}"></div></div>
+      <button class="btn btn-soft btn-sm mt" data-act="pomo-save-set2">保存</button>
+    </div>
+    <div class="card">
+      <div class="section-title">💾 数据管理</div>
+      <p class="muted" style="font-size:12.5px;margin:0 0 12px">${storeMsg}</p>
+      <div class="flex gap wrap">
+        <button class="btn btn-soft btn-sm" data-act="export-data">⬇️ 导出备份</button>
+        <button class="btn btn-ghost btn-sm" data-act="import-data">⬆️ 导入数据</button>
+        <button class="btn btn-ghost btn-sm" data-act="clear-data" style="color:#d9657c">🗑️ 清空全部</button>
+      </div>
+    </div>
+    <div class="card center" style="background:linear-gradient(135deg,#fff7fa,#eef8ff)">
+      <div data-mascot="love" data-size="90" style="margin:0 auto"></div>
+      <h4 style="margin:10px 0 4px;color:#5f5470" class="font-display">小桃冰茶的花园</h4>
+      <p class="muted" style="font-size:13px;margin:0">v1.0 · 愿你在这里，慢慢品尝生活的甜 🍑🧋</p>
+    </div>
+  </div>`;
+};
+
+function ask(question, def, cb){
+  openModal(`<h3>✏️ ${esc(question)}</h3><button class="icon-btn modal-x" data-close-modal>✕</button>
+    <input class="field" id="ask-input" value="${esc(def||'')}" style="margin:8px 0 4px">
+    <div class="m-actions"><button class="btn btn-ghost" data-close-modal>取消</button><button class="btn btn-accent" id="ask-ok">确定</button></div>`);
+  setTimeout(()=>{ const i=$('#ask-input'); if(i){i.focus(); i.select();} },50);
+  $('#ask-ok').onclick=()=>{ const v=$('#ask-input').value; closeModal(); cb(v); };
+}
+
+let pickState={icon:'🌱',color:COLOR_PICK[0],cdIcon:'📅'};
+let diaryDraft={mood:'happy',weather:''};
+
+function habitModal(){
+  return `<h3>🌱 新建打卡</h3><p class="m-sub">想培养什么好习惯呀？</p><button class="icon-btn modal-x" data-close-modal>✕</button>
+  <div class="field-group"><label class="lab">名称</label><input class="field" id="hb-name" placeholder="早睡 / 喝水 / 读书…" data-enter="save-habit"></div>
+  <div class="field-group"><label class="lab">图标</label><div class="sticker-grid" id="hb-icons">${ICON_PICK.map(i=>`<div class="sticker ${i===pickState.icon?'on':''}" data-ic="${i}">${i}</div>`).join('')}</div></div>
+  <div class="field-group"><label class="lab">颜色</label><div class="flex gap wrap" id="hb-colors">${COLOR_PICK.map(c=>`<button class="sticker ${c===pickState.color?'on':''}" data-co="${c}" style="background:${c}"></button>`).join('')}</div></div>
+  <div class="m-actions"><button class="btn btn-ghost" data-close-modal>取消</button><button class="btn btn-accent" data-act="save-habit">创建</button></div>`;
+}
+function bindIconColorPicker(){
+  pickState.icon=ICON_PICK[12]; pickState.color=COLOR_PICK[0];
+  const ic=$('#hb-icons'); if(ic){ ic.addEventListener('click',ev=>{const b=ev.target.closest('[data-ic]'); if(!b)return; pickState.icon=b.getAttribute('data-ic'); $$('#hb-icons .sticker').forEach(x=>x.classList.remove('on')); b.classList.add('on');}); }
+  const co=$('#hb-colors'); if(co){ co.addEventListener('click',ev=>{const b=ev.target.closest('[data-co]'); if(!b)return; pickState.color=b.getAttribute('data-co'); $$('#hb-colors .sticker').forEach(x=>x.classList.remove('on')); b.classList.add('on');}); }
+}
+function habitRecordModal(h){
+  const m=new Date(); const y=m.getFullYear(),mo=m.getMonth(); const first=new Date(y,mo,1).getDay(); const days=new Date(y,mo+1,0).getDate(); const today=todayStr();
+  let cells=''; ['日','一','二','三','四','五','六'].forEach(w=>cells+=`<div class="wd">${w}</div>`);
+  for(let i=0;i<first;i++) cells+='<div class="cell empty"></div>';
+  for(let d=1;d<=days;d++){ const ds=y+'-'+pad(mo+1)+'-'+pad(d); const done=h.checkins[ds];
+    cells+=`<div class="cell ${ds===today?'today':''}" style="${done?'background:linear-gradient(120deg,var(--accent),var(--accent-2));color:#fff':''}">${done?'✓':d}</div>`; }
+  return `<button class="icon-btn modal-x" data-close-modal>✕</button>
+    <div class="flex aic gap mb"><div class="habit-ic" style="background:${h.color}">${h.icon}</div><div><h3 style="margin:0">${esc(h.name)}</h3><div class="muted" style="font-size:13px">${m.getFullYear()} 年 ${mo+1} 月 · 共打卡 ${Object.keys(h.checkins).length} 次</div></div></div>
+    <div class="cal">${cells}</div>`;
+}
+function goalModal(g){
+  g=g||{}; return `<h3>🎯 ${g.id?'编辑':'新建'}目标</h3><p class="m-sub">设定一个可以慢慢靠近的小目标吧</p><button class="icon-btn modal-x" data-close-modal>✕</button>
+  <div class="field-group"><label class="lab">目标名称</label><input class="field" id="gl-title" value="${esc(g.title||'')}" placeholder="今年读 12 本书"></div>
+  <div class="field-group"><label class="lab">描述（可选）</label><input class="field" id="gl-note" value="${esc(g.note||'')}" placeholder="一点小小的说明"></div>
+  <div class="row field-group"><div><label class="lab">目标值</label><input class="field num" id="gl-target" type="number" min="1" value="${g.target||10}"></div>
+    <div><label class="lab">当前</label><input class="field num" id="gl-current" type="number" min="0" value="${g.current||0}"></div>
+    <div><label class="lab">单位</label><input class="field" id="gl-unit" value="${esc(g.unit||'')}" placeholder="本 / 次"></div></div>
+  <div class="field-group"><label class="lab">截止日期（可选）</label><input class="field" id="gl-deadline" type="date" value="${g.deadline||''}"></div>
+  <div class="m-actions"><button class="btn btn-ghost" data-close-modal>取消</button><button class="btn btn-accent" data-act="save-goal" data-id="${g.id||''}">保存</button></div>`;
+}
+function cdModal(){
+  return `<h3>⏳ 新建倒计时</h3><p class="m-sub">为期待的日子，加上一个倒数</p><button class="icon-btn modal-x" data-close-modal>✕</button>
+  <div class="field-group"><label class="lab">名称</label><input class="field" id="cd-title" placeholder="生日 / 旅行 / 考试…"></div>
+  <div class="field-group"><label class="lab">日期</label><input class="field" id="cd-date2" type="date" value="${todayStr()}"></div>
+  <div class="field-group"><label class="lab">图标</label><div class="sticker-grid" id="cd-icons">${['📅','🎂','🎄','✈️','🏖️','🎓','💍','🎁','🎆','📚','🚀','💖','🌸','⛰️'].map(i=>`<div class="sticker ${i==='📅'?'on':''}" data-cdi="${i}">${i}</div>`).join('')}</div></div>
+  <div class="m-actions"><button class="btn btn-ghost" data-close-modal>取消</button><button class="btn btn-accent" data-act="save-cd">添加</button></div>`;
+}
+function bindCdIcon(){ pickState.cdIcon='📅'; const ic=$('#cd-icons'); if(ic) ic.addEventListener('click',ev=>{const b=ev.target.closest('[data-cdi]'); if(!b)return; pickState.cdIcon=b.getAttribute('data-cdi'); $$('#cd-icons .sticker').forEach(x=>x.classList.remove('on')); b.classList.add('on');}); }
+function diaryModal(e){
+  e=e||{}; diaryDraft={mood:e.mood||'happy', weather:e.weather||''};
+  return `<h3>✍️ ${e.id?'编辑日记':'写日记'}</h3><p class="m-sub">今天过得怎么样呢？</p><button class="icon-btn modal-x" data-close-modal>✕</button>
+  <div class="field-group"><label class="lab">日期</label><input class="field" id="dy-date" type="date" value="${e.date||todayStr()}"></div>
+  <div class="field-group"><label class="lab">心情</label><div class="mood-pick" id="dy-moods">${MOODS.map(m=>`<div class="mood-opt ${diaryDraft.mood===m.key?'on':''}" data-m="${m.key}"><span class="e">${m.e}</span><small>${m.label}</small></div>`).join('')}</div></div>
+  <div class="field-group"><label class="lab">天气</label><div class="flex gap wrap" id="dy-weathers">${WEATHERS.map(w=>`<button class="sticker ${diaryDraft.weather===w?'on':''}" data-w="${w}">${w}</button>`).join('')}</div></div>
+  <div class="field-group"><label class="lab">今天的故事</label><textarea class="field" id="dy-text" placeholder="写下今天发生的事、心里的感受…" style="min-height:120px">${esc(e.content||'')}</textarea></div>
+  <div class="m-actions"><button class="btn btn-ghost" data-close-modal>取消</button><button class="btn btn-accent" data-act="save-diary" data-id="${e.id||''}">保存</button></div>`;
+}
+$('#modal-box').addEventListener('click',ev=>{
+  const m=ev.target.closest('[data-m]'); if(m && $('#dy-moods')){ diaryDraft.mood=m.getAttribute('data-m'); $$('#dy-moods .mood-opt').forEach(x=>x.classList.remove('on')); m.classList.add('on'); }
+  const w=ev.target.closest('[data-w]'); if(w && $('#dy-weathers')){ const v=w.getAttribute('data-w'); diaryDraft.weather=diaryDraft.weather===v?'':v; $$('#dy-weathers .sticker').forEach(x=>x.classList.remove('on')); if(diaryDraft.weather)w.classList.add('on'); }
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter') return; const t=e.target; if(!t||!t.getAttribute) return;
+  const act=t.getAttribute('data-enter'); if(act && ACT[act] && t.tagName!=='TEXTAREA'){ e.preventDefault(); ACT[act](t,t.dataset,e); }
+});
+
+Object.assign(ACT, {
+  'set-mood':(el,{key})=>{ const t=todayStr(); let e=state.diary.find(d=>d.date===t);
+    if(!e){ e={id:uid(),date:t,mood:key,weather:'',content:'',createdAt:Date.now()}; state.diary.unshift(e); } else e.mood=key;
+    save(); render(); toast(moodOf(key).e+' 记下了今天的心情'); },
+  'refresh-quote':()=>{ PG.quoteIdx=(PG.quoteIdx+1)%QUOTES.length; render(); },
+  'wall-quote':()=>{ exportWallpaper({ text:QUOTES[PG.quoteIdx], date:todayStr(), stickers:['🍑','🧋','🌸'], theme:'sky' }); toast('🖼️ 壁纸生成中…'); },
+  'add-task':()=>{ const title=$('#t-title').value.trim(); if(!title){toast('写点什么呢~');return;}
+    const dv=$('#t-due').value; const due=dv?new Date(dv).toISOString():null;
+    state.tasks.push({id:uid(),title,due,pri:$('#t-pri').value,cat:$('#t-cat').value.trim(),note:'',done:false,notified:false,createdAt:Date.now()});
+    save(); render(); chime('soft'); toast('✅ 已添加待办'); },
+  'add-task-home':()=>{ const i=$('#home-task'); const v=i?i.value.trim():''; if(!v){toast('写点什么呢~');return;}
+    state.tasks.push({id:uid(),title:v,due:null,pri:'mid',cat:'',note:'',done:false,notified:false,createdAt:Date.now()});
+    save(); render(); chime('soft'); toast('✅ 已添加'); },
+  'toggle-task':(el,{id},e)=>{ const t=state.tasks.find(x=>x.id===id); if(!t)return; t.done=!t.done; if(t.done){ const r=el.getBoundingClientRect(); burst(r.left+r.width/2,r.top,18); chime('ok'); } save(); render(); },
+  'del-task':(el,{id})=>{ state.tasks=state.tasks.filter(x=>x.id!==id); save(); render(); },
+  'filter-task':(el,{f})=>{ PG.tasksFilter=f; render(); },
+  'edit-task':(el,{id})=>{ const t=state.tasks.find(x=>x.id===id); if(!t)return;
+    const dl = t.due? new Date(new Date(t.due)-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16):'';
+    openModal(`<h3>✎ 编辑待办</h3><button class="icon-btn modal-x" data-close-modal>✕</button>
+      <div class="field-group"><label class="lab">内容</label><input class="field" id="et-title" value="${esc(t.title)}"></div>
+      <div class="row field-group"><div><label class="lab">时间</label><input class="field" id="et-due" type="datetime-local" value="${dl}"></div>
+      <div><label class="lab">优先级</label><select class="field" id="et-pri"><option value="mid" ${t.pri==='mid'?'selected':''}>一般</option><option value="high" ${t.pri==='high'?'selected':''}>重要</option><option value="low" ${t.pri==='low'?'selected':''}>随意</option></select></div></div>
+      <div class="field-group"><label class="lab">分类</label><input class="field" id="et-cat" value="${esc(t.cat||'')}"></div>
+      <div class="field-group"><label class="lab">备注</label><textarea class="field" id="et-note">${esc(t.note||'')}</textarea></div>
+      <div class="m-actions"><button class="btn btn-ghost" data-close-modal>取消</button><button class="btn btn-accent" data-act="save-task" data-id="${id}">保存</button></div>`); },
+  'save-task':(el,{id})=>{ const t=state.tasks.find(x=>x.id===id); if(!t)return;
+    t.title=$('#et-title').value.trim()||t.title; const dv=$('#et-due').value; t.due=dv?new Date(dv).toISOString():null; t.notified=false;
+    t.pri=$('#et-pri').value; t.cat=$('#et-cat').value.trim(); t.note=$('#et-note').value; save(); closeModal(); render(); toast('已更新 ✨'); },
+  'pomo-toggle':()=>{ PG.ensureAudio(); pomo.running?pomoPause():pomoStart(); },
+  'pomo-reset':()=>pomoReset(),
+  'pomo-skip':()=>pomoSkip(),
+  'pomo-mode':(el,{m})=>{ if(m!==pomo.mode) pomoSwitch(m); },
+  'pomo-task':(el)=>{ pomo.taskId=el.value||null; },
+  'pomo-save-set':()=>{ state.settings.pomoWork=clamp(+$('#pomoWork').value||25,1,120); state.settings.pomoBreak=clamp(+$('#pomoBreak').value||5,1,60); if(!pomo.running)pomoReset(); save(); render(); toast('设置已保存 🍅'); },
+  'new-habit':()=>{ openModal(habitModal()); bindIconColorPicker(); },
+  'save-habit':()=>{ const name=$('#hb-name').value.trim(); if(!name){toast('给习惯起个名字吧~');return;}
+    state.habits.push({id:uid(),name,icon:pickState.icon,color:pickState.color,checkins:{},createdAt:Date.now()}); save(); closeModal(); render(); chime('soft'); toast('🌱 新习惯种下啦'); },
+  'check-habit':(el,{id})=>{ const h=state.habits.find(x=>x.id===id); if(!h)return; const t=todayStr();
+    if(h.checkins[t]){ delete h.checkins[t]; } else { h.checkins[t]=true; const r=el.getBoundingClientRect(); burst(r.left+r.width/2,r.top,22); chime('ok'); toast('🎉 打卡成功！连续 '+habitStreak(h)+' 天'); }
+    save(); render(); },
+  'del-habit':(el,{id})=>{ state.habits=state.habits.filter(x=>x.id!==id); save(); render(); },
+  'habit-record':(el,{id})=>{ const h=state.habits.find(x=>x.id===id); if(!h)return; openModal(habitRecordModal(h)); },
+  'new-goal':()=>{ openModal(goalModal()); },
+  'save-goal':(el,{id})=>{ const title=$('#gl-title').value.trim(); if(!title){toast('给目标起个名字吧~');return;}
+    const target=Math.max(1,+$('#gl-target').value||1); const cur=clamp(+$('#gl-current').value||0,0,target);
+    const data={title,note:$('#gl-note').value.trim(),target,current:cur,unit:$('#gl-unit').value.trim(),deadline:$('#gl-deadline').value||null};
+    if(id){ Object.assign(state.goals.find(g=>g.id===id),data); } else { state.goals.push({id:uid(),done:false,createdAt:Date.now(),...data}); }
+    save(); closeModal(); render(); toast('🎯 目标已保存'); },
+  'edit-goal':(el,{id})=>{ const g=state.goals.find(x=>x.id===id); openModal(goalModal(g)); },
+  'del-goal':(el,{id})=>{ state.goals=state.goals.filter(x=>x.id!==id); save(); render(); },
+  'goal-inc':(el,{id,amt})=>{ const g=state.goals.find(x=>x.id===id); if(!g)return;
+    const apply=(n)=>{ g.current=clamp(g.current+n,0,g.target); if(g.current>=g.target&&!g.done){g.done=true;celebrate();chime('complete');toast('🏆 目标达成！太厉害啦~');} save(); render(); };
+    if(amt==='ask'){ ask('增加多少？',1,v=>{const n=parseInt(v,10); if(!isNaN(n))apply(n);}); } else apply(parseInt(amt,10)); },
+  'new-cd':()=>{ openModal(cdModal()); bindCdIcon(); },
+  'save-cd':()=>{ const title=$('#cd-title').value.trim(); const date=$('#cd-date2').value; if(!title||!date){toast('填写名字和日期哦~');return;}
+    state.countdowns.push({id:uid(),title,date,icon:pickState.cdIcon||'📅',createdAt:Date.now()}); save(); closeModal(); render(); toast('⏳ 倒计时已添加'); },
+  'del-cd':(el,{id})=>{ state.countdowns=state.countdowns.filter(x=>x.id!==id); save(); render(); },
+  'new-diary':()=>{ openModal(diaryModal()); },
+  'edit-diary':(el,{id})=>{ const e=state.diary.find(x=>x.id===id); openModal(diaryModal(e)); },
+  'save-diary':(el,{id})=>{ const date=$('#dy-date').value||todayStr(); const content=$('#dy-text').value.trim();
+    const data={date,mood:diaryDraft.mood,weather:diaryDraft.weather,content};
+    if(id){ Object.assign(state.diary.find(x=>x.id===id),data); } else { state.diary.unshift({id:uid(),createdAt:Date.now(),...data}); }
+    save(); closeModal(); render(); chime('soft'); toast('📖 日记已保存'); },
+  'read-diary':(el,{id})=>{ const e=state.diary.find(x=>x.id===id); if(!e)return; const md=e.mood?moodOf(e.mood):null;
+    openModal(`<button class="icon-btn modal-x" data-close-modal>✕</button>
+      <div class="flex aic gap mb"><span style="font-size:32px">${md?md.e:'📝'}</span><div><div class="de-date" style="font-size:18px">${fmtDateCN(e.date)} ${WD[new Date(e.date).getDay()]}</div><div class="muted" style="font-size:13px">${md?md.label:''} ${e.weather||''}</div></div></div>
+      <div class="de-text" style="font-size:20px">${e.content?esc(e.content):'（只记录了心情）'}</div>
+      <div class="m-actions"><button class="btn btn-soft" data-act="export-diary" data-id="${id}">🖼️ 生成卡片</button><button class="btn btn-ghost" data-act="edit-diary" data-id="${id}">编辑</button></div>`); },
+  'del-diary':(el,{id})=>{ state.diary=state.diary.filter(x=>x.id!==id); save(); render(); },
+  'export-diary':(el,{id})=>{ const e=state.diary.find(x=>x.id===id); if(!e)return; const md=e.mood?moodOf(e.mood):null;
+    exportCard({date:e.date, stickers:[md?md.e:'📝',e.weather||'🌸'].filter(Boolean), caption:e.content||(md?md.label:'今天'), theme:'peach'}); toast('🖼️ 日记卡生成中…'); },
+  'cal-prev':()=>{ PG.diaryMonth=new Date(PG.diaryMonth.getFullYear(),PG.diaryMonth.getMonth()-1,1); render(); },
+  'cal-next':()=>{ PG.diaryMonth=new Date(PG.diaryMonth.getFullYear(),PG.diaryMonth.getMonth()+1,1); render(); },
+  'add-wish':()=>{ const i=$('#wish-input'); const v=i?i.value.trim():''; if(!v){toast('写下你的愿望吧~');return;}
+    state.wishes.unshift({id:uid(),text:v,fulfilled:false,createdAt:Date.now()}); save(); render(); chime('soft'); toast('⭐ 愿望已许下'); },
+  'toggle-wish':(el,{id},e)=>{ const w=state.wishes.find(x=>x.id===id); if(!w)return; w.fulfilled=!w.fulfilled;
+    if(w.fulfilled){ w.fulfilledAt=todayStr(); celebrate(); chime('complete'); toast('🌟 心愿达成！恭喜你~'); } else delete w.fulfilledAt; save(); render(); },
+  'del-wish':(el,{id})=>{ state.wishes=state.wishes.filter(x=>x.id!==id); save(); render(); },
+  'new-card':()=>{ cardDraft={date:todayStr(),stickers:[],caption:'',theme:'peach'}; openModal(cardEditorHTML()); bindCardEditor(); },
+  'save-card':()=>{ if(!cardDraft.stickers.length && !cardDraft.caption.trim()){toast('加点贴纸或写句话吧~');return;}
+    state.cards.push({id:uid(),...cardDraft,createdAt:Date.now()}); save(); closeModal(); render(); chime('soft'); celebrate(); toast('🎀 已收藏到相册'); },
+  'view-card':(el,{id})=>{ const c=state.cards.find(x=>x.id===id); if(!c)return; const th=themeOf(c.theme);
+    openModal(`<button class="icon-btn modal-x" data-close-modal>✕</button>
+      <div class="scard" style="background:linear-gradient(135deg,${th.from},${th.to});color:${th.ink};min-height:180px"><div class="tape"></div>
+        <div class="sc-date">${fmtDateCN(c.date)} · ${WD[new Date(c.date).getDay()]}</div>
+        <div class="sc-stickers">${c.stickers.join(' ')||'🍑'}</div><div class="sc-cap">${esc(c.caption||'')}</div></div>
+      <div class="m-actions"><button class="btn btn-soft" data-act="export-card-img" data-id="${id}">🖼️ 导出图片</button><button class="btn btn-ghost" data-act="export-card-txt" data-id="${id}">📄 导出文本</button><button class="btn btn-ghost" data-act="del-card" data-id="${id}" style="color:#d9657c">删除</button></div>`); },
+  'export-card-img':(el,{id})=>{ const c=state.cards.find(x=>x.id===id); if(c){ exportCard(c); toast('🖼️ 图片生成中…'); } },
+  'export-card-txt':(el,{id})=>{ const c=state.cards.find(x=>x.id===id); if(c){ shareText('手帐-'+c.date, `${fmtDateCN(c.date)} ${WD[new Date(c.date).getDay()]}\n${c.stickers.join(' ')}\n${c.caption||''}\n\n—— 小桃冰茶的花园`); } },
+  'del-card':(el,{id})=>{ state.cards=state.cards.filter(x=>x.id!==id); save(); closeModal(); render(); },
+  'set-accent':(el,{a})=>{ state.settings.accent=a; PG.applyAccent(); save(); render(); },
+  'save-name':()=>{ state.profile.name=$('#set-name').value.trim(); save(); render(); toast('🐣 已记住你的名字'); },
+  'toggle-sound':()=>{ state.settings.sound=!state.settings.sound; save(); render(); if(state.settings.sound){PG.ensureAudio();chime('ok');} },
+  'req-notify':()=>{ if(!('Notification' in window)){ toast('当前环境不支持通知~'); return; }
+    Notification.requestPermission().then(p=>{ state.settings.notify=(p==='granted'); save(); render(); toast(p==='granted'?'🔔 提醒已开启':'未授权通知权限'); }); },
+  'pomo-save-set2':()=>{ state.settings.pomoWork=clamp(+$('#set-work').value||25,1,120); state.settings.pomoBreak=clamp(+$('#set-break').value||5,1,60); if(!pomo.running)pomoReset(); save(); render(); toast('已保存 🍅'); },
+  'export-data':()=>{ downloadText('小桃冰茶花园-备份-'+todayStr()+'.json', JSON.stringify(state,null,2)); toast('⬇️ 备份已下载'); },
+  'import-data':()=>{ openModal(`<h3>⬆️ 导入数据</h3><p class="m-sub">粘贴之前导出的备份内容，或选择文件</p><button class="icon-btn modal-x" data-close-modal>✕</button>
+    <input type="file" id="imp-file" accept=".json,application/json" class="field" style="padding:9px">
+    <textarea class="field mt" id="imp-text" placeholder="在此粘贴 JSON 备份…" style="min-height:120px;margin-top:10px"></textarea>
+    <div class="m-actions"><button class="btn btn-ghost" data-close-modal>取消</button><button class="btn btn-accent" data-act="do-import">导入并覆盖</button></div>`);
+    const f=$('#imp-file'); if(f) f.addEventListener('change',()=>{ const file=f.files[0]; if(!file)return; const r=new FileReader(); r.onload=()=>{$('#imp-text').value=r.result;}; r.readAsText(file); }); },
+  'do-import':()=>{ try{ const obj=JSON.parse($('#imp-text').value); if(!obj||typeof obj!=='object')throw 0;
+      const def=PG.state; const base=JSON.parse(JSON.stringify(obj));
+      setState(Object.assign({tasks:[],habits:[],goals:[],countdowns:[],diary:[],wishes:[],cards:[],pomo:{sessions:0,focusMin:0},profile:{name:'',joined:todayStr()},settings:{accent:'peach',sound:true,notify:false,pomoWork:25,pomoBreak:5}}, base));
+      PG.applyAccent(); closeModal(); render(); toast('✅ 数据已导入'); }catch(e){ toast('❌ 内容格式不正确'); } },
+  'clear-data':()=>{ openModal(`<h3>🗑️ 清空全部数据</h3><p class="m-sub">这会删除所有待办、日记、打卡、卡片等，且无法恢复。建议先导出备份。</p><button class="icon-btn modal-x" data-close-modal>✕</button>
+    <div class="m-actions"><button class="btn btn-ghost" data-close-modal>再想想</button><button class="btn" style="background:#ffe0e6;color:#d9657c" data-act="do-clear">确认清空</button></div>`); },
+  'do-clear':()=>{ setState({tasks:[],habits:[],goals:[],countdowns:[],diary:[],wishes:[],cards:[],pomo:{sessions:0,focusMin:0},profile:{name:state.profile.name,joined:state.profile.joined},settings:state.settings}); closeModal(); render(); toast('已清空，重新开始吧 🌱'); },
+});
+
+function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function wrapLines(ctx,text,maxW){ const out=[]; String(text).split(/\n/).forEach(p=>{ if(p===''){out.push('');return;} let line=''; for(const ch of p){ const test=line+ch; if(ctx.measureText(test).width>maxW && line){ out.push(line); line=ch; } else line=test; } out.push(line); }); return out; }
+function drawPeach(ctx,cx,cy,r){
+  ctx.save();
+  ctx.fillStyle='#74cf83'; ctx.beginPath(); ctx.ellipse(cx+r*0.45,cy-r*0.92,r*0.5,r*0.26,-0.5,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#7a5a3a'; ctx.fillRect(cx-r*0.05,cy-r*1.05,r*0.1,r*0.3);
+  const g=ctx.createRadialGradient(cx-r*0.3,cy-r*0.4,r*0.2,cx,cy,r*1.1); g.addColorStop(0,'#ffe6cf'); g.addColorStop(.5,'#ffc2cf'); g.addColorStop(1,'#ff9fb6');
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='rgba(255,140,160,.55)'; ctx.beginPath(); ctx.ellipse(cx-r*0.4,cy+r*0.12,r*0.17,r*0.11,0,0,7); ctx.fill(); ctx.beginPath(); ctx.ellipse(cx+r*0.4,cy+r*0.12,r*0.17,r*0.11,0,0,7); ctx.fill();
+  ctx.fillStyle='#5a4a4f'; ctx.beginPath(); ctx.arc(cx-r*0.28,cy-r*0.02,r*0.075,0,7); ctx.fill(); ctx.beginPath(); ctx.arc(cx+r*0.28,cy-r*0.02,r*0.075,0,7); ctx.fill();
+  ctx.strokeStyle='#5a4a4f'; ctx.lineWidth=r*0.05; ctx.lineCap='round'; ctx.beginPath(); ctx.arc(cx,cy+r*0.14,r*0.18,0.15*Math.PI,0.85*Math.PI); ctx.stroke();
+  ctx.restore();
+}
+function downloadCanvas(cv,name){ cv.toBlob(b=>{ const u=URL.createObjectURL(b); const a=document.createElement('a'); a.href=u; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(u),1500); toast('✅ 已保存图片'); }); }
+function softDots(ctx,W,H,color){ ctx.save(); ctx.globalAlpha=.5; ctx.fillStyle=color; for(let i=0;i<26;i++){ const x=Math.random()*W,y=Math.random()*H,r=4+Math.random()*10; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill(); } ctx.restore(); }
+
+function exportCard(card){
+  const cv=$('#exportCanvas'), ctx=cv.getContext('2d'); const W=cv.width,H=cv.height; const th=themeOf(card.theme);
+  ctx.clearRect(0,0,W,H);
+  const g=ctx.createLinearGradient(0,0,W,H); g.addColorStop(0,th.from); g.addColorStop(1,th.to); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  softDots(ctx,W,H,'#ffffff');
+  const pad=80; roundRect(ctx,pad,pad,W-2*pad,H-2*pad,46); ctx.fillStyle='rgba(255,255,255,.6)'; ctx.fill();
+  ctx.save(); ctx.translate(W/2,pad+8); ctx.rotate(-0.05); ctx.fillStyle='rgba(255,255,255,.7)'; roundRect(ctx,-120,-22,240,44,8); ctx.fill(); ctx.restore();
+  const ix=pad+70; let y=pad+150;
+  ctx.fillStyle=th.ink; ctx.textAlign='left'; ctx.font='600 46px "Baloo 2","PingFang SC",sans-serif';
+  ctx.fillText(fmtDateCN(card.date)+'  '+WD[new Date(card.date).getDay()], ix, y); y+=40;
+  ctx.font='28px "Baloo 2",sans-serif'; ctx.fillStyle=th.ink+'aa'; ctx.fillText('PEACH ICED TEA · GARDEN', ix, y); y+=70;
+  const rows=chunk(card.stickers.length?card.stickers:['🍑'],5);
+  ctx.textAlign='center'; ctx.font='96px serif';
+  rows.forEach(r=>{ ctx.fillText(r.join('  '), W/2, y+70); y+=120; });
+  y+=10;
+  ctx.textAlign='left'; ctx.fillStyle=th.ink; ctx.font='56px "Ma Shan Zheng","PingFang SC",serif';
+  const lines=wrapLines(ctx,card.caption||'记录这美好的一天～', W-2*pad-140).slice(0,5);
+  lines.forEach(l=>{ ctx.fillText(l, ix, y+56); y+=78; });
+  drawPeach(ctx, W/2, H-pad-150, 90);
+  ctx.textAlign='center'; ctx.fillStyle=th.ink; ctx.font='600 38px "Baloo 2","PingFang SC",sans-serif';
+  ctx.fillText('小桃冰茶的花园', W/2, H-pad-30);
+  downloadCanvas(cv,'手帐-'+card.date+'.png');
+}
+function exportWallpaper(opts){
+  const cv=$('#wallCanvas'), ctx=cv.getContext('2d'); const W=cv.width,H=cv.height; const th=themeOf(opts.theme||'sky');
+  ctx.clearRect(0,0,W,H);
+  const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,th.from); g.addColorStop(.55,th.to); g.addColorStop(1,'#fff'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  softDots(ctx,W,H*0.7,'#ffffff');
+  ctx.textAlign='center';
+  ctx.fillStyle=th.ink; ctx.font='600 54px "Baloo 2","PingFang SC",sans-serif';
+  ctx.fillText(fmtDateCN(opts.date)+'  '+WD[new Date(opts.date).getDay()], W/2, 360);
+  ctx.font='80px serif'; ctx.fillText((opts.stickers||['🍑']).join('   '), W/2, 480);
+  ctx.fillStyle=th.ink; ctx.font='72px "Ma Shan Zheng","PingFang SC",serif';
+  const lines=wrapLines(ctx,opts.text,W-260); let y=H/2-((lines.length-1)*60);
+  lines.forEach(l=>{ ctx.fillText(l, W/2, y); y+=104; });
+  drawPeach(ctx, W/2, H-460, 130);
+  ctx.fillStyle=th.ink; ctx.font='600 46px "Baloo 2","PingFang SC",sans-serif';
+  ctx.fillText('小桃冰茶的花园 🍑🧋', W/2, H-240);
+  ctx.font='34px "Baloo 2",sans-serif'; ctx.fillStyle=th.ink+'99';
+  ctx.fillText('慢慢地，品尝自己的生活轨迹', W/2, H-180);
+  downloadCanvas(cv,'壁纸-'+opts.date+'.png');
+}
+
+})();
+</script>
+
+<script>
+// ===== 注册 Service Worker（离线缓存） =====
+if ('serviceWorker' in navigator) {
+  // 动态创建 sw.js 并注册（懒人终极方案：连 sw.js 都不用单独创建！）
+  const swCode = `
+const CACHE_NAME = 'peach-garden-v2';
+const ASSETS = [ './index.html' ];
+
+self.addEventListener('install', function(e) {
+  e.waitUntil(
+    caches.open(CACHE_NAME).then(function(cache) {
+      console.log('🌸 花园离线缓存就绪');
+      return cache.addAll(ASSETS);
+    })
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', function(e) {
+  e.waitUntil(
+    caches.keys().then(function(keys) {
+      return Promise.all(
+        keys.filter(function(k) { return k !== CACHE_NAME; })
+            .map(function(k) { return caches.delete(k); })
+      );
+    })
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', function(e) {
+  if (!e.request.url.startsWith('http')) return;
+  e.respondWith(
+    caches.match(e.request).then(function(cached) {
+      if (cached) return cached;
+      return fetch(e.request).then(function(response) {
+        if (response && response.status === 200 && e.request.method === 'GET') {
+          var cloned = response.clone();
+          caches.open(CACHE_NAME).then(function(cache) {
+            cache.put(e.request, cloned);
+          });
+        }
+        return response;
+      }).catch(function() {
+        return new Response('📡 网络不可用~', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+      });
+    })
+  );
+});
+`;
+  const swBlob = new Blob([swCode], { type: 'application/javascript' });
+  const swUrl = URL.createObjectURL(swBlob);
+  // Blob URL 在同源下可以注册 SW（部分浏览器支持）
+  // 如果失败，回退到尝试 ./sw.js（用户可以手动创建）
+  navigator.serviceWorker.register(swUrl)
+    .then(() => console.log('🌸 Service Worker 已激活'))
+    .catch(() => {
+      // 回退：尝试传统方式注册
+      navigator.serviceWorker.register('./sw.js')
+        .then(() => console.log('🌸 SW 从文件注册成功'))
+        .catch(() => console.log('💡 离线缓存未启用（如需要，请创建 sw.js 文件）'));
+    });
+}
+</script>
+
+</body>
+</html>
